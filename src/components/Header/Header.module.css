@@ -1,0 +1,115 @@
+/* Structure principale du Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-3);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Logo du site */
+.logo {
+    font-family: var(--font-space-grotesk, system-ui), sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    text-decoration: none;
+}
+
+/* Bouton du menu burger */
+.menuButton {
+    display: block;
+    background: transparent;
+    color: var(--color-heading);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius);
+    padding: var(--space-2) var(--space-3);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Organisation de la navigation */
+.navigation {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+}
+
+/* Affichage de la navigation lorsque le menu est ouvert */
+.navigationOpen {
+    display: flex;
+}
+
+/* Apparence des liens */
+.navigation a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Survol des liens */
+.navigation a:hover {
+    color: var(--color-accent);
+}
+
+/* Bouton de connexion */
+.navigation .login {
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius);
+}
+
+/* Survol du bouton de connexion */
+.navigation .login:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* Bouton d'inscription */
+.navigation .register {
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border-radius: var(--radius);
+}
+
+/* Survol du bouton d'inscription */
+.navigation .register:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-bg);
+}
+
+/* Adaptation aux écrans de 700 px et plus */
+@media (min-width: 700px) {
+    .header {
+        flex-wrap: nowrap;
+        padding: var(--space-4) var(--space-5);
+        gap: 0;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .menuButton {
+        display: none;
+    }
+
+    .navigation {
+        display: flex;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-5);
+    }
+
+    .navigation a {
+        text-align: start;
+    }
+}
