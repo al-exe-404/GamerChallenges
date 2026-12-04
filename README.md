@@ -86,6 +86,31 @@ L'application sera accessible sur :
 
 http://localhost:3000
 
+## Configuration du JWT_SECRET
+
+Chaque membre de l'équipe doit générer son propre secret JWT.
+
+Pour générer une clé aléatoire de 32 octets (64 caractères hexadécimaux), exécuter cette commande dans le terminal :
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Copier le résultat dans son fichier `.env` :
+
+```env
+JWT_SECRET="votre-cle-generee"
+```
+
+Cette opération est à effectuer une seule fois par environnement local.
+
+**Important :**
+- Chaque développeur possède son propre JWT_SECRET.
+- Ne jamais partager ou publier son secret.
+- Le fichier `.env` ne doit jamais être envoyé sur GitHub.
+- Seul le fichier `.env.example` est versionné.
+
+
 ## Commandes utiles
 
 | Commande | Rôle |
