@@ -42,3 +42,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prisma : client généré automatiquement par "npx prisma generate",
+# chacun le régénère sur son PC, donc on ne le versionne pas
+/src/generated/prisma
