@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# Autoriser le modèle de variables d'environnement
+!.env.example
+
 # vercel
 .vercel
 
