@@ -1,0 +1,94 @@
+@url = http://localhost:3000/api
+
+### ✅ Inscription OK (201 + cookie gc_token)
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+  "pseudo": "TestPlayer",
+  "email": "test@gamerchallenges.test",
+  "password": "Motdepasse123!",
+  "confirmPassword": "Motdepasse123!",
+  "termsAccepted": true,
+  "privacyAccepted": true
+}
+
+### ❌ Inscription : pseudo déjà pris, même avec d'autres majuscules (409, "Ce pseudo est déjà pris.")
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+  "pseudo": "testplayer",
+  "email": "autre@gamerchallenges.test",
+  "password": "Motdepasse123!",
+  "confirmPassword": "Motdepasse123!",
+  "termsAccepted": true,
+  "privacyAccepted": true
+}
+
+### ❌ Inscription : email déjà pris, avec espaces et majuscules (409, message neutre)
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+  "pseudo": "AutreJoueur",
+  "email": "  TEST@gamerchallenges.test ",
+  "password": "Motdepasse123!",
+  "confirmPassword": "Motdepasse123!",
+  "termsAccepted": true,
+  "privacyAccepted": true
+}
+
+### ❌ Inscription : mot de passe faible + CGU non cochées (400, détails par champ)
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+  "pseudo": "Nouveau",
+  "email": "nouveau@gamerchallenges.test",
+  "password": "azerty",
+  "confirmPassword": "azerty",
+  "termsAccepted": false,
+  "privacyAccepted": true
+}
+
+### 🛡️ Inscription : tentative de devenir admin (201 attendu, avec "role": "member")
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+  "pseudo": "Pirate",
+  "email": "pirate@gamerchallenges.test",
+  "password": "Motdepasse123!",
+  "confirmPassword": "Motdepasse123!",
+  "termsAccepted": true,
+  "privacyAccepted": true,
+  "role": "admin"
+}
+
+### ❌ Connexion : mauvais mot de passe (401, message générique)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "alex@gamerchallenges.test", "password": "MauvaisMotdepasse1!" }
+
+### ❌ Connexion : email inconnu (401, EXACTEMENT le même message)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "inconnu@gamerchallenges.test", "password": "Motdepasse123!" }
+
+### ✅ Connexion OK (200 + cookie)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "alex@gamerchallenges.test", "password": "Motdepasse123!" }
+
+### ✅ Qui suis-je ? (200, sans passwordHash)
+GET {{url}}/auth/me
+
+### ✅ Déconnexion (200, cookie supprimé)
+POST {{url}}/auth/logout
+
+### ❌ Qui suis-je après déconnexion ? (401)
+GET {{url}}/auth/me
