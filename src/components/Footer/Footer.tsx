@@ -6,7 +6,7 @@ export default function Footer() {
         <footer className={styles.footer}>
             <p>
                 <span className={styles.brand}>GamerChallenges</span>
-                {" · © 2026 · "}
+                {" · © 2026  "}
             </p>
 
             <nav
