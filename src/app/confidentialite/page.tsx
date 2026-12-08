@@ -122,7 +122,7 @@ export default function ConfidentialitePage() {
                 des jeux. Certaines informations de jeux sont ensuite
                 enregistrées dans la base GamerChallenges. Consulter la{" "}
                 <a
-                  href="https://rawg.io/privacy-policy"
+                  href="https://rawg.io/privacy_policy"
                   target="_blank"
                   rel="noreferrer"
                 >
