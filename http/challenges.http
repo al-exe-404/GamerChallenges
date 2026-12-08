@@ -1,0 +1,31 @@
+@url = http://localhost:3000/api
+
+### ✅ Tous les défis (les plus récents d'abord, 12 par page)
+GET {{url}}/challenges
+
+### ✅ Les plus populaires (les plus votés d'abord)
+GET {{url}}/challenges?sort=popular
+
+### ✅ Filtre par difficulté (ici: extreme)
+GET {{url}}/challenges?difficulty=extreme
+
+### ✅ Filtre par jeu (ici: elden-ring)
+GET {{url}}/challenges?game=elden-ring
+
+### ✅ Recherche dans le titre, sans tenir compte des majuscules (ici recherche "SANS" dans le titre)
+GET {{url}}/challenges?search=SANS
+
+### ✅ Filtres combinés (ici: difficulté "medium" et tri par popularité)
+GET {{url}}/challenges?difficulty=medium&sort=popular
+
+### ✅ Pagination : 3 défis par page, page 2
+GET {{url}}/challenges?limit=3&page=2
+
+### ✅ Aucun résultat (200 avec une liste vide, pas une erreur)
+GET {{url}}/challenges?game=jeu-qui-n-existe-pas
+
+### ❌ Difficulté inconnue (400)
+GET {{url}}/challenges?difficulty=impossible
+
+### ❌ Limite trop grande (400)
+GET {{url}}/challenges?limit=1000
