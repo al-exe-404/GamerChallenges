@@ -1,0 +1,201 @@
+/* Conteneur principal de la page de connexion */
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: var(--space-5) auto;
+    padding: var(--space-5);
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+/* Titre de la page */
+.container h1 {
+    margin-top: 0;
+    margin-bottom: var(--space-2);
+    text-align: left;
+}
+
+/* Texte de présentation */
+.container > p {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+/* Organisation verticale du formulaire */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+}
+
+/* Regroupement des labels et des champs */
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* Apparence des labels */
+.formGroup label {
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+/* Apparence des champs de saisie */
+.formGroup input {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-3);
+
+    background-color: var(--color-bg);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius);
+
+    font: inherit;
+}
+
+/* Couleur du texte indicatif des champs */
+.formGroup input::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+}
+
+/* Conteneur permettant de positionner les icônes */
+.inputWrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Espace réservé à l'icône de gauche */
+.inputWrapper input {
+    padding-left: 44px;
+}
+
+/* Apparence et positionnement des icônes */
+.inputIcon {
+    position: absolute;
+    top: 50%;
+    left: var(--space-3);
+    transform: translateY(-50%);
+
+    width: 20px;
+    height: 20px;
+
+    color: var(--color-muted);
+    pointer-events: none;
+}
+
+/* Espace réservé au bouton de visibilité */
+.inputWrapper .passwordInput {
+    padding-right: 52px;
+}
+
+/* Bouton permettant d'afficher ou masquer le mot de passe */
+.passwordToggle {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: var(--radius);
+
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+/* Dimensions des icônes de visibilité */
+.passwordToggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Changement de couleur au survol */
+.passwordToggle:hover {
+    color: var(--color-accent);
+}
+
+/* Focus visible lors de la navigation clavier */
+.passwordToggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -3px;
+}
+
+/* Supprime l'espace inutile en l'absence d'erreur */
+.errorContainer:empty {
+    margin-bottom: calc(-1 * var(--space-4));
+}
+
+/* Encadré des messages d'erreur */
+.error {
+    margin: 0;
+    padding: var(--space-3);
+
+    background-color: rgba(242, 154, 154, 0.08);
+    border: 1px solid rgba(242, 154, 154, 0.4);
+    border-radius: var(--radius);
+
+    color: var(--color-error);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Bouton principal de connexion */
+.submitButton {
+    min-height: 44px;
+    padding: var(--space-3);
+
+    background-color: var(--color-primary);
+    color: var(--color-text);
+
+    border: none;
+    border-radius: var(--radius);
+
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Survol du bouton principal */
+.submitButton:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+/* Apparence du bouton pendant la requête */
+.submitButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Lien vers la page d'inscription */
+.container .registerLink {
+    text-align: center;
+    font-size: 0.875rem;
+    margin-top: var(--space-4);
+    margin-bottom: 0;
+}
+
+/* Apparence des liens */
+.container a {
+    color: var(--color-heading);
+    text-decoration: underline;
+}
+
+/* Survol des liens */
+.container a:hover {
+    color: var(--color-accent);
+}
