@@ -32,12 +32,8 @@ export default function InscriptionPage() {
     >({});
 
     const [generalError, setGeneralError] = useState("");
-
-    // Gestion de la visibilité des mots de passe
     const [showPassword, setShowPassword] = useState(false);
-
-    const [showConfirmPassword, setShowConfirmPassword] =
-        useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     // Gère la soumission du formulaire d'inscription
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -84,10 +80,10 @@ export default function InscriptionPage() {
                 const result: RegisterErrorResponse =
                     await response.json();
 
-                // Évite de répéter les messages d'erreur
+                // Évite de répéter les erreurs détaillées
                 if (result.details?.length) {
                     setGeneralError(
-                        "Certaines informations sont à corriger."
+                        "Certaines informations sont incorrectes."
                     );
                 } else {
                     setGeneralError(result.error);
@@ -137,6 +133,18 @@ export default function InscriptionPage() {
                 className={styles.form}
                 onSubmit={handleSubmit}
             >
+
+                {/* Affichage accessible des erreurs générales */}
+                <div
+                    className={styles.errorContainer}
+                    aria-live="polite"
+                >
+                    {generalError && (
+                        <p className={styles.generalError}>
+                            {generalError}
+                        </p>
+                    )}
+                </div>
 
                 {/* Pseudo */}
                 <div className={styles.formGroup}>
@@ -290,8 +298,7 @@ export default function InscriptionPage() {
                         className={styles.fieldRules}
                     >
                         12 à 128 caractères, une majuscule,
-                        une minuscule, un chiffre et un
-                        caractère spécial.
+                        une minuscule, un chiffre et un caractère spécial.
                     </p>
 
                     {!!fieldErrors.password?.length && (
@@ -367,27 +374,29 @@ export default function InscriptionPage() {
 
                     {!!fieldErrors.confirmPassword?.length && (
                         <div id="confirm-password-errors">
-                            {fieldErrors.confirmPassword.map(function (message, index) {
-                                return (
-                                    <p
-                                        key={index}
-                                        className={styles.error}
-                                    >
-                                        {message}
-                                    </p>
-                                );
-                            })}
+                            {fieldErrors.confirmPassword.map(
+                                function (message, index) {
+                                    return (
+                                        <p
+                                            key={index}
+                                            className={styles.error}
+                                        >
+                                            {message}
+                                        </p>
+                                    );
+                                }
+                            )}
                         </div>
                     )}
                 </div>
 
-                {/* Acceptation des CGU */}
+                {/* Acceptation des conditions générales */}
                 <div className={styles.checkboxGroup}>
                     <input
                         type="checkbox"
                         id="termsAccepted"
                         name="termsAccepted"
-                        aria-label="J'accepte les CGU"
+                        aria-label="J'accepte les conditions générales d'utilisation"
                         aria-invalid={
                             !!fieldErrors.termsAccepted?.length
                         }
@@ -402,22 +411,26 @@ export default function InscriptionPage() {
                     <div>
                         <label htmlFor="termsAccepted">
                             J&apos;accepte les
-                        </label>
-                        {" "}
-                        <Link href="/cgu">CGU</Link>.
+                        </label>{" "}
+
+                        <Link href="/cgu">
+                            conditions générales d&apos;utilisation
+                        </Link>.
 
                         {!!fieldErrors.termsAccepted?.length && (
                             <div id="terms-errors">
-                                {fieldErrors.termsAccepted.map(function (message, index) {
-                                    return (
-                                        <p
-                                            key={index}
-                                            className={styles.error}
-                                        >
-                                            {message}
-                                        </p>
-                                    );
-                                })}
+                                {fieldErrors.termsAccepted.map(
+                                    function (message, index) {
+                                        return (
+                                            <p
+                                                key={index}
+                                                className={styles.error}
+                                            >
+                                                {message}
+                                            </p>
+                                        );
+                                    }
+                                )}
                             </div>
                         )}
                     </div>
@@ -444,36 +457,29 @@ export default function InscriptionPage() {
                     <div>
                         <label htmlFor="privacyAccepted">
                             J&apos;accepte la
-                        </label>
-                        {" "}
+                        </label>{" "}
+
                         <Link href="/confidentialite">
                             politique de confidentialité
                         </Link>.
 
                         {!!fieldErrors.privacyAccepted?.length && (
                             <div id="privacy-errors">
-                                {fieldErrors.privacyAccepted.map(function (message, index) {
-                                    return (
-                                        <p
-                                            key={index}
-                                            className={styles.error}
-                                        >
-                                            {message}
-                                        </p>
-                                    );
-                                })}
+                                {fieldErrors.privacyAccepted.map(
+                                    function (message, index) {
+                                        return (
+                                            <p
+                                                key={index}
+                                                className={styles.error}
+                                            >
+                                                {message}
+                                            </p>
+                                        );
+                                    }
+                                )}
                             </div>
                         )}
                     </div>
-                </div>
-
-                {/* Affichage des erreurs générales */}
-                <div aria-live="polite">
-                    {generalError && (
-                        <p className={styles.error}>
-                            {generalError}
-                        </p>
-                    )}
                 </div>
 
                 {/* Bouton de soumission */}
@@ -492,7 +498,9 @@ export default function InscriptionPage() {
             {/* Lien vers la page de connexion */}
             <p className={styles.loginLink}>
                 Déjà un compte ?{" "}
-                <Link href="/connexion">Se connecter</Link>
+                <Link href="/connexion">
+                    Se connecter
+                </Link>
             </p>
 
         </section>

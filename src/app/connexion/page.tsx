@@ -55,7 +55,7 @@ export default function ConnexionPage() {
 
                 if (response.status === 401) {
                     setGeneralError(
-                        "Adresse email ou mot de passe incorrect."
+                        "Email ou mot de passe incorrect."
                     );
                 } else if (response.status === 400) {
                     setGeneralError(
@@ -89,13 +89,25 @@ export default function ConnexionPage() {
     return (
         <section className={styles.container}>
 
-            <h1>Se connecter</h1>
-            <p>Retrouve la communauté GamerChallenges.</p>
+            <h1>Connexion</h1>
+            <p>Tes défis et tes votes t&apos;attendent.</p>
 
             <form
                 className={styles.form}
                 onSubmit={handleSubmit}
             >
+
+                {/* Affichage accessible des erreurs générales */}
+                <div
+                    className={styles.errorContainer}
+                    aria-live="polite"
+                >
+                    {generalError && (
+                        <p className={styles.error}>
+                            {generalError}
+                        </p>
+                    )}
+                </div>
 
                 {/* Adresse email */}
                 <div className={styles.formGroup}>
@@ -160,15 +172,6 @@ export default function ConnexionPage() {
                     </div>
                 </div>
 
-                {/* Affichage des erreurs générales */}
-                <div aria-live="polite">
-                    {generalError && (
-                        <p className={styles.error}>
-                            {generalError}
-                        </p>
-                    )}
-                </div>
-
                 {/* Bouton de soumission */}
                 <button
                     className={styles.submitButton}
@@ -186,7 +189,7 @@ export default function ConnexionPage() {
             <p className={styles.registerLink}>
                 Pas encore de compte ?{" "}
                 <Link href="/inscription">
-                    S&apos;inscrire
+                    Créer un compte
                 </Link>
             </p>
 
