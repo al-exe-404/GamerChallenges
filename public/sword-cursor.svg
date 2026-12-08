@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="28" height="28" viewBox="0 0 48 48">
+
+    <g transform="translate(48 0) scale(-1 1)">
+        <path d="M36 4L43 5L42 12L19 35L13 29Z"
+              fill="#F1E3C5"
+              stroke="#0B1913"
+              stroke-width="2"/>
+
+        <path d="M10 24L24 38"
+              stroke="#E9A64E"
+              stroke-width="6"
+              stroke-linecap="round"/>
+
+        <path d="M16 33L6 43"
+              stroke="#24794B"
+              stroke-width="6"
+              stroke-linecap="round"/>
+    </g>
+
+</svg>

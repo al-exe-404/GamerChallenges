@@ -50,4 +50,5 @@
     color: var(--color-heading);
     font-weight: 700;
     font-size: 1.125rem;
+    cursor: url("/gamepad-cursor.svg") 14 14, auto;
 }
