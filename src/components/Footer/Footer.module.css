@@ -44,3 +44,10 @@
         justify-content: space-between;
     }
 }
+
+/* Mise en valeur du nom de l'application */
+.brand {
+    color: var(--color-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+}

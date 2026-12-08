@@ -4,7 +4,10 @@ import styles from "./Footer.module.css";
 export default function Footer() {
     return (
         <footer className={styles.footer}>
-            <p>© GamerChallenges</p>
+            <p>
+                <span className={styles.brand}>GamerChallenges</span>
+                {" · © 2026 · projet pédagogique O'clock"}
+            </p>
 
             <nav
                 className={styles.navigation}

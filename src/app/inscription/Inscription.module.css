@@ -1,0 +1,206 @@
+/* Conteneur principal de la page d'inscription */
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+/* Titre du formulaire d'inscription */
+.container h1 {
+    margin-top: 0;
+    text-align: left;
+}
+
+/* Organisation verticale du formulaire */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Organisation des champs de saisie */
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* Texte d'introduction du formulaire */
+.container > p {
+    text-align: left;
+    color: var(--color-muted);
+}
+
+/* Labels des champs */
+.formGroup label {
+    font-weight: 500;
+}
+
+/* Champs de saisie */
+.formGroup input {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-3);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius);
+    font: inherit;
+}
+
+/* Consignes du mot de passe */
+.fieldRules {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+/* Cases à cocher */
+.checkboxGroup {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.checkboxGroup input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-accent);
+    vertical-align: middle;
+    margin-right: var(--space-2);
+    cursor: pointer;
+}
+
+/* Liens du formulaire */
+.container a {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+.container a:hover {
+    color: var(--color-accent-hover);
+}
+
+/* Bouton d'inscription */
+.submitButton {
+    min-height: 44px;
+    padding: var(--space-3);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    border: none;
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submitButton:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+}
+
+/* État désactivé du bouton */
+.submitButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Lien vers la connexion */
+.loginLink {
+    text-align: center;
+    font-size: 0.875rem;
+    margin-bottom: 0;
+}
+
+/* Messages d'erreur */
+.error {
+    margin: 0;
+    color: var(--color-error);
+    font-size: 0.875rem;
+}
+
+/* Mise en évidence des champs invalides */
+.formGroup input[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+/* Mise en évidence des cases à cocher invalides */
+.checkboxGroup input[aria-invalid="true"] {
+    outline: 1px solid var(--color-error);
+    outline-offset: 2px;
+}
+
+/* Conteneur du champ et de son icône */
+.inputWrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Positionnement de l'icône dans le champ */
+.inputIcon {
+    position: absolute;
+    top: 50%;
+    left: var(--space-3);
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--color-muted);
+    pointer-events: none;
+}
+
+/* Espace réservé à l'icône dans le champ */
+.inputWrapper input {
+    padding-left: 44px;
+}
+
+/* Espace réservé au bouton de visibilité du mot de passe */
+.inputWrapper .passwordInput {
+    padding-right: 52px;
+}
+
+/* Bouton permettant d'afficher ou masquer le mot de passe */
+.passwordToggle {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: var(--radius);
+
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+/* Dimensions des icônes de visibilité */
+.passwordToggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Changement de couleur au survol */
+.passwordToggle:hover {
+    color: var(--color-accent);
+}
+
+/* Indicateur de focus pour la navigation clavier */
+.passwordToggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -3px;
+}
+
+
