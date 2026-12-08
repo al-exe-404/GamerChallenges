@@ -1,0 +1,133 @@
+.page {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: var(--space-5) 0 var(--space-7);
+}
+
+.header {
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.eyebrow {
+    margin: 0 0 var(--space-2);
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.header h1 {
+    margin: 0 0 var(--space-3);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+.introduction {
+    max-width: 70ch;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.05rem;
+}
+
+.updated {
+    margin: var(--space-3) 0 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+.notice {
+    margin-bottom: var(--space-6);
+    padding: var(--space-4);
+    border: 1px solid var(--color-accent);
+    border-left: 4px solid var(--color-accent);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+}
+
+.notice strong {
+    color: var(--color-heading);
+}
+
+.notice p {
+    margin: var(--space-2) 0 0;
+    color: var(--color-muted);
+}
+
+.sections {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.section {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.section h2 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-3);
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+}
+
+.number {
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.content {
+    color: var(--color-text);
+    line-height: 1.75;
+}
+
+.content p {
+    margin: 0 0 var(--space-3);
+}
+
+.content p:last-child {
+    margin-bottom: 0;
+}
+
+.content ul,
+.content ol {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 var(--space-3);
+    padding-left: 1.4rem;
+}
+
+.content li::marker {
+    color: var(--color-accent);
+}
+
+.content a {
+    color: var(--color-accent);
+    text-underline-offset: 3px;
+}
+
+.content a:hover {
+    color: var(--color-accent-hover);
+}
+
+.content strong {
+    color: var(--color-heading);
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding-top: var(--space-3);
+    }
+
+    .notice {
+        padding: var(--space-3);
+    }
+
+    .section {
+        padding: var(--space-3) 0;
+    }
+}
