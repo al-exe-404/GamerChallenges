@@ -172,6 +172,34 @@ RAWG_API_KEY="votre-cle-rawg"
 
 ---
 
+### 4. Générer le secret JWT
+
+Chaque membre de l'équipe doit générer son propre secret JWT.
+
+Pour générer une clé aléatoire de 32 octets (64 caractères hexadécimaux), exécuter cette commande dans le terminal :
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Copier la valeur générée dans son fichier `.env` :
+
+```env
+JWT_SECRET="votre-cle-generee"
+```
+
+Cette opération est à effectuer une seule fois par environnement local.
+
+**Important :**
+
+- Chaque développeur possède son propre `JWT_SECRET`.
+- Ne jamais partager ou publier son secret.
+- Ne jamais utiliser le secret d'un autre développeur.
+- Le fichier `.env` ne doit jamais être envoyé sur GitHub.
+- Seul le fichier `.env.example` est versionné.
+
+---
+
 ## 💻 Lancement en développement
 
 En développement, PostgreSQL fonctionne dans Docker tandis que Next.js est lancé directement avec npm.
