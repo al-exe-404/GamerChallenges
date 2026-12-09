@@ -17,6 +17,13 @@
     font-weight: 700;
     color: var(--color-heading);
     text-decoration: none;
+    transition: transform 0.2s ease;
+transform-origin: left center;
+}
+
+/* Agrandissement du logo au survol */
+.logo:hover {
+  transform: scale(1.05);
 }
 
 /* Bouton du menu burger */
@@ -217,4 +224,15 @@
     display: block;
     width: 24px;
     height: 24px;
+}
+
+/* Respect des préférences de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    transition: none;
+  }
+
+  .logo:hover {
+    transform: none;
+  }
 }
