@@ -27,14 +27,14 @@ const users = [
 
 // rawgId négatifs = faux identifiants, jamais en conflit avec un vrai jeu RAWG
 const games = [
-  { rawgId: -1, name: "Elden Ring", slug: "elden-ring" },
-  { rawgId: -2, name: "Celeste", slug: "celeste" },
-  { rawgId: -3, name: "Hollow Knight", slug: "hollow-knight" },
-  { rawgId: -4, name: "Mario Kart 8", slug: "mario-kart-8" },
-  { rawgId: -5, name: "Minecraft", slug: "minecraft" },
-  { rawgId: -6, name: "Hades", slug: "hades" },
-  { rawgId: -7, name: "Fortnite", slug: "fortnite" },
-  { rawgId: -8, name: "Super Mario Odyssey", slug: "super-mario-odyssey" },
+  { rawgId: -1, name: "Elden Ring", slug: "elden-ring", coverUrl:"https://media.rawg.io/media/games/b29/b294fdd866dcdb643e7bab370a552855.jpg" },
+  { rawgId: -2, name: "Celeste", slug: "celeste", coverUrl:"https://media.rawg.io/media/games/594/59487800889ebac294c7c2c070d02356.jpg" },
+  { rawgId: -3, name: "Hollow Knight", slug: "hollow-knight", coverUrl:"https://media.rawg.io/media/games/4cf/4cfc6b7f1850590a4634b08bfab308ab.jpg" },
+  { rawgId: -4, name: "Mario Kart 8", slug: "mario-kart-8", coverUrl:"https://media.rawg.io/media/games/7df/7dfbdcb58a03fcddc68479454fc1f7de.jpg" },
+  { rawgId: -5, name: "Minecraft", slug: "minecraft", coverUrl:"https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg" },
+  { rawgId: -6, name: "Hades", slug: "hades", coverUrl:"https://media.rawg.io/media/games/1f4/1f47a270b8f241e4676b14d39ec620f7.jpg" },
+  { rawgId: -7, name: "Fortnite", slug: "fortnite", coverUrl:"https://media.rawg.io/media/games/dcb/dcbb67f371a9a28ea38ffd73ee0f53f3.jpg" },
+  { rawgId: -8, name: "Super Mario Odyssey", slug: "super-mario-odyssey", coverUrl:"https://media.rawg.io/media/games/267/267bd0dbc496f52692487d07d014c061.jpg" },
 ];
 
 const challenges = [
