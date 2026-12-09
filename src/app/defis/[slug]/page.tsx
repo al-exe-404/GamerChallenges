@@ -125,7 +125,8 @@ export default async function ChallengeDetailPage({
                   <h3>{participation.user.pseudo}</h3>
 
                   <span className={styles.voteCount}>
-                    {participation._count.votes} votes
+                    {participation._count.votes}{" "}
+                    {participation._count.votes > 1 ? "votes" : "vote"}
                   </span>
                 </div>
 
