@@ -134,6 +134,9 @@ RUN adduser --system --uid 1001 nextjs
 # COPIE DES FICHIERS NÉCESSAIRES À L'APPLICATION
 # ------------------------------------------------------------
 
+# Copie des fichiers statiques publics (images, icônes, etc.)
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+
 # Copie le résultat standalone généré par Next.js.
 #
 # --from=builder récupère les fichiers depuis l'étape builder.
