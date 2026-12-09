@@ -1,291 +1,428 @@
-# GamerChallenges
+# 🎮 GamerChallenges
 
-Plateforme communautaire de défis vidéoludiques : les joueurs proposent des défis, les relèvent en postant une vidéo YouTube, votent pour les meilleures participations et grimpent au classement.
+**GamerChallenges** est une application web communautaire dédiée aux défis de jeux vidéo. Elle permet aux joueurs de proposer des challenges sur leurs jeux préférés, de relever ceux des autres membres en partageant leurs performances et de voter pour les défis et participations qu'ils apprécient.
 
-Projet de fin de formation CDA — O'Clock (promo Lisbonne).
+L'objectif est de réunir les joueurs autour d'une communauté dynamique, compétitive et accessible à tous les niveaux.
 
-## Équipe
+---
 
-| Membre | Rôles |
-|---|---|
-| Laureen | Product Owner · Lead dev front |
-| Alexandre | Scrum Master · Lead dev back |
-| Arnaud | Lead dev Git · DevOps |
+## 📋 Sommaire
 
-## Technologies
+- [Présentation du projet](#-présentation-du-projet)
+- [Fonctionnalités](#-fonctionnalités)
+- [Technologies utilisées](#-technologies-utilisées)
+- [Architecture du projet](#-architecture-du-projet)
+- [Prérequis](#-prérequis)
+- [Installation](#-installation)
+- [Lancement en développement](#-lancement-en-développement)
+- [Lancement en production avec Docker](#-lancement-en-production-avec-docker)
+- [Commandes utiles](#-commandes-utiles)
+- [Structure du projet](#-structure-du-projet)
+- [Conventions de développement](#-conventions-de-développement)
+- [Équipe](#-équipe)
 
-- **Next.js 16** — App Router, full stack (pages et API REST)
-- **TypeScript**
-- **Prisma 7** — ORM et gestion de la base de données
-- **PostgreSQL 17** — base de données relationnelle
-- **Docker Compose** — environnement local de base de données
-- **Zod** — validation des données
-- **argon2** — hachage des mots de passe
-- **JWT** — authentification avec cookie `httpOnly`
-- **API RAWG** — récupération des données des jeux vidéo
+---
 
-## Prérequis
+## 🎯 Présentation du projet
 
-Avant de commencer, installer les outils suivants :
+Les défis entre joueurs sont souvent dispersés sur différentes plateformes, ce qui rend leur recherche et le partage des performances difficiles.
 
-- Node.js 22 ou 24 (LTS)
-- Docker Desktop (installé et lancé)
-- Git
-- La clé API RAWG de l'équipe (à demander en message privé, jamais dans le dépôt).
+GamerChallenges centralise ces défis sur une seule plateforme.
 
-## Installation
+Chaque membre peut :
+
+- Découvrir des défis proposés par la communauté.
+- Proposer ses propres défis sur différents jeux vidéo.
+- Participer aux défis en partageant une vidéo de sa performance.
+- Voter pour les défis et les participations.
+- Consulter un classement des joueurs.
+
+Le projet est réalisé en équipe de trois dans le cadre de la formation **Concepteur Développeur d'Applications (CDA)**.
+
+## 🚀 Fonctionnalités
+
+### Fonctionnalités principales (MVP)
+
+| Fonctionnalité          | Description                                                        |
+| ----------------------- | ------------------------------------------------------------------ |
+| Accueil                 | Présentation de la plateforme et découverte des défis.             |
+| Inscription             | Création d'un compte utilisateur.                                  |
+| Connexion / Déconnexion | Authentification sécurisée des membres.                            |
+| Liste des défis         | Consultation des défis disponibles.                                |
+| Proposition d'un défi   | Création d'un défi associé à un jeu vidéo.                         |
+| Détail d'un défi        | Description, règles, auteur, jeu et participations.                |
+| Votes                   | Vote pour les défis et les participations.                         |
+| Participations          | Partage d'une vidéo YouTube pour prouver la réalisation d'un défi. |
+| Classement              | Mise en avant des joueurs les plus actifs et les plus appréciés.   |
+
+### Pages complémentaires
+
+- Mentions légales
+- Conditions générales d'utilisation (CGU)
+- Politique de confidentialité
+- Page 404
+- Gestion du compte et des données personnelles
+
+### Évolutions envisagées
+
+Les fonctionnalités suivantes pourront être développées après la réalisation du MVP :
+
+- Commentaires sur les participations.
+- Filtres de recherche.
+- Badges et système de récompenses.
+- Notifications.
+- Abonnements aux joueurs ou aux jeux.
+- Messagerie interne.
+- Modération.
+- Profils publics et statistiques.
+- Groupes et clans.
+
+---
+
+## 🛠️ Technologies utilisées
+
+| Technologie    | Utilisation                                                |
+| -------------- | ---------------------------------------------------------- |
+| Next.js 16     | Framework React, front-end et back-end.                    |
+| React 19       | Construction des interfaces utilisateur.                   |
+| TypeScript     | Typage statique du projet.                                 |
+| CSS Modules    | Styles des composants et des pages.                        |
+| Node.js 22     | Environnement d'exécution.                                 |
+| Prisma 7       | ORM et gestion des données.                                |
+| PostgreSQL 17  | Base de données relationnelle.                             |
+| Zod            | Validation des données entrantes.                          |
+| Argon2         | Hachage des mots de passe.                                 |
+| JWT            | Authentification par cookie httpOnly.                      |
+| RAWG API       | Recherche et récupération des informations des jeux vidéo. |
+| YouTube        | Hébergement externe des vidéos de participation.           |
+| Docker Compose | Conteneurisation et orchestration des services.            |
+| Git / GitHub   | Versionnement et collaboration.                            |
+
+---
+
+## 🏗️ Architecture du projet
+
+L'application repose sur une architecture **Next.js Full Stack**.
+
+Le front-end et l'API REST sont regroupés dans un seul projet Next.js.
+
+L'organisation des responsabilités est la suivante :
+
+- **Pages et composants** : affichage et interactions utilisateur.
+- **Route Handlers** : réception des requêtes HTTP et gestion des réponses de l'API.
+- **Services** : logique métier et accès aux données.
+- **Prisma** : communication avec la base PostgreSQL.
+
+Les données sont stockées dans PostgreSQL. Les jeux vidéo sont récupérés depuis RAWG et enregistrés en base de données afin de pouvoir être réutilisés.
+
+L'authentification repose sur un JWT stocké dans un cookie httpOnly. Les mots de passe sont hachés avec Argon2.
+
+Les vidéos des participations sont hébergées sur YouTube : l'application conserve uniquement les informations nécessaires à leur intégration.
+
+---
+
+## 📦 Prérequis
+
+Avant de commencer, installer :
+
+- Node.js 22 ou supérieur.
+- npm.
+- Docker.
+- Docker Compose.
+- Git.
+- Une clé API RAWG.
+
+## ⚙️ Installation
 
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/O-clock-Lisbonne/projet-gamer-challenges.git
+git clone git@github.com:O-clock-Lisbonne/projet-gamer-challenges.git
 cd projet-gamer-challenges
-git switch dev
 ```
 
 ### 2. Installer les dépendances
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 3. Configurer les variables d'environnement
 
-Copier le fichier modèle `.env.example` pour créer son propre fichier `.env`.
-
-Sous Linux / macOS :
+Créer le fichier `.env` à partir du fichier d'exemple :
 
 ```bash
 cp .env.example .env
 ```
 
-Sous Windows PowerShell :
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Renseigner les variables dans le fichier `.env` :
-
-- `DATABASE_URL` : URL de connexion à PostgreSQL sur le port 5433.
-- `JWT_SECRET` : générer sa propre clé (voir la section Configuration du JWT_SECRET).
-- `RAWG_API_KEY` : clé API commune à l'équipe, à demander en message privé.
-
-Exemple de configuration :
+Renseigner les variables nécessaires :
 
 ```env
-DATABASE_URL="postgresql://gamer:gamer@localhost:5433/gamerchallenges"
-JWT_SECRET="votre-cle-generee"
+DATABASE_URL="postgresql://..."
+JWT_SECRET="votre-secret-jwt"
 RAWG_API_KEY="votre-cle-rawg"
 ```
 
-**Important :** le fichier `.env` contient des informations personnelles et sensibles. Il ne doit jamais être envoyé sur GitHub. Seul `.env.example` est versionné.
+**Important :**
 
-### 4. Démarrer PostgreSQL avec Docker
+- Remplacer les valeurs d'exemple par les bonnes valeurs.
+- La clé RAWG est fournie par l'équipe.
+- Le secret JWT doit être une chaîne suffisamment longue et aléatoire.
+- Le fichier `.env` contient des informations sensibles et ne doit jamais être envoyé sur GitHub.
 
-Lancer le conteneur PostgreSQL :
+---
+
+## 💻 Lancement en développement
+
+En développement, PostgreSQL fonctionne dans Docker tandis que Next.js est lancé directement avec npm.
+
+### 1. Démarrer la base de données
 
 ```bash
 docker compose up -d
 ```
 
-Vérifier son état :
+Vérifier que le conteneur PostgreSQL est démarré :
 
 ```bash
 docker compose ps
 ```
 
-Attendre que le conteneur PostgreSQL affiche l'état `healthy` avant de continuer.
-
-La base de données utilise PostgreSQL 17 et le port local 5433.
-
-### 5. Préparer la base de données
-
-Appliquer les migrations :
+### 2. Appliquer les migrations Prisma
 
 ```bash
 npx prisma migrate dev
 ```
 
-Générer le client Prisma :
+### 3. Générer le client Prisma
 
 ```bash
 npx prisma generate
 ```
 
-Insérer les données de test :
+### 4. Charger les données de test (si nécessaire)
 
 ```bash
 npx prisma db seed
 ```
 
-### Comptes de test
-
-Les comptes suivants sont créés par le seed (développement uniquement) :
-
-| Pseudo | Email | Rôle |
-|---|---|---|
-| al-exe-404 | alex@gamerchallenges.test | admin |
-| ArnaudB | arnaud@gamerchallenges.test | member |
-| Laulau | laureen@gamerchallenges.test | member |
-
-**Mot de passe commun :** `Motdepasse123!`
-
-Ces comptes sont réservés au développement local.
-
-### 6. Configuration du JWT_SECRET
-
-Chaque membre de l'équipe doit générer son propre secret JWT.
-
-Pour générer une clé aléatoire de 32 octets (64 caractères hexadécimaux), exécuter cette commande dans le terminal :
-
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
-
-Copier la valeur générée dans son fichier `.env` :
-
-```env
-JWT_SECRET="votre-cle-generee"
-```
-
-Cette opération est à effectuer une seule fois par environnement local.
-
-**Important :**
-
-- Chaque développeur possède son propre `JWT_SECRET`.
-- Ne jamais partager ou publier son secret.
-- Ne jamais utiliser le secret d'un autre développeur.
-- Le fichier `.env` ne doit jamais être envoyé sur GitHub.
-- Seul le fichier `.env.example` est versionné.
-
-### 7. Lancer l'application
-
-Démarrer le serveur de développement :
+### 5. Démarrer l'application
 
 ```bash
 npm run dev
 ```
 
-L'application sera accessible à l'adresse suivante :
+L'application est accessible à l'adresse :
 
 http://localhost:3000
 
-## Après un `git pull`
+---
 
-Après avoir récupéré les modifications du projet, exécuter les commandes suivantes :
+## 🐳 Lancement en production avec Docker
+
+Le projet dispose d'un Dockerfile multi-stage permettant de construire une image optimisée pour la production.
+
+Docker Compose utilise un profil spécifique nommé `production` pour démarrer à la fois l'application Next.js et la base de données PostgreSQL.
+
+### 1. Construire l'image de production
 
 ```bash
-npm install
-npx prisma migrate dev
-npx prisma generate
+docker compose --profile production build app
 ```
 
-- `npm install` : installe les éventuelles nouvelles dépendances.
-- `npx prisma migrate dev` : applique les nouvelles migrations.
-- `npx prisma generate` : régénère le client Prisma.
+Cette commande construit l'image Docker de l'application à partir du Dockerfile.
 
-Cela permet de synchroniser son environnement local avec les dernières modifications du projet.
+### 2. Démarrer les conteneurs
 
-## Commandes utiles
+```bash
+docker compose --profile production up -d
+```
 
-| Commande | Rôle |
-|---|---|
-| `npm run dev` | Lancer le site en développement |
-| `npm run build` | Construire la version de production |
-| `npm run lint` | Vérifier le code avec ESLint |
-| `docker compose up -d` | Démarrer la base de données |
-| `docker compose down` | Arrêter les conteneurs |
-| `docker compose ps` | Vérifier l'état des conteneurs |
-| `npx prisma studio` | Voir et modifier le contenu de la base |
-| `npx prisma migrate dev` | Appliquer les migrations en développement |
-| `npx prisma migrate dev --name <nom>` | Créer une migration après une modification du schéma |
-| `npx prisma generate` | Régénérer le client Prisma |
-| `npx prisma db seed` | Insérer les données de test |
-| `npx prisma migrate reset` | Vider la base et rejouer les migrations (⚠️ efface toutes les données) |
+Docker Compose démarre :
 
-## API RAWG
+- Le conteneur PostgreSQL.
+- Le conteneur de l'application Next.js.
 
-GamerChallenges utilise l'API RAWG pour récupérer les données des jeux vidéo.
+Le service applicatif attend que la base de données soit prête avant de démarrer.
 
-Documentation officielle : [RAWG Video Games Database API](https://rawg.io/apidocs)
+Le démarrage de l'application exécute également les migrations Prisma en attente avec `prisma migrate deploy`.
 
-L'équipe partage une seule clé API RAWG, transmise en message privé.
+### 3. Vérifier l'état des conteneurs
 
-Chaque développeur doit renseigner cette clé dans son propre fichier `.env` via la variable `RAWG_API_KEY`.
+```bash
+docker compose --profile production ps
+```
 
-La clé API ne doit jamais être publiée dans le dépôt GitHub.
+Les conteneurs doivent être démarrés. Le conteneur PostgreSQL doit apparaître comme `healthy`.
 
-## Structure du projet
+### 4. Consulter les logs
+
+Pour consulter les logs de l'application :
+
+```bash
+docker compose --profile production logs -f app
+```
+
+Pour consulter les logs de la base de données :
+
+```bash
+docker compose logs -f db
+```
+
+### 5. Accéder à l'application
+
+Une fois les conteneurs démarrés, l'application est accessible à l'adresse :
+
+http://localhost:3000
+
+### 6. Arrêter les conteneurs
+
+```bash
+docker compose --profile production down
+```
+
+Les données PostgreSQL sont conservées dans le volume Docker `db-data`.
+
+**Attention :** ne pas utiliser `docker compose down -v` sauf si l'on souhaite supprimer également les volumes et les données de la base.
+
+---
+
+## 🧰 Commandes utiles
+
+| Commande                    | Description                                         |
+| --------------------------- | --------------------------------------------------- |
+| `npm run dev`               | Démarre Next.js en développement.                   |
+| `npm run build`             | Construit l'application Next.js.                    |
+| `npm run start`             | Démarre l'application compilée hors Docker.         |
+| `npm run lint`              | Vérifie le code avec ESLint.                        |
+| `npx tsc --noEmit`          | Vérifie les types TypeScript.                       |
+| `npx prisma generate`       | Génère le client Prisma.                            |
+| `npx prisma migrate dev`    | Crée et applique les migrations en développement.   |
+| `npx prisma migrate deploy` | Applique les migrations en production.              |
+| `npx prisma db seed`        | Insère les données de test.                         |
+| `npx prisma studio`         | Ouvre l'interface de gestion de la base de données. |
+
+### Commandes Docker
+
+| Commande                                          | Description                                     |
+| ------------------------------------------------- | ----------------------------------------------- |
+| `docker compose up -d`                            | Démarre la base de données en développement.    |
+| `docker compose ps`                               | Affiche l'état des conteneurs.                  |
+| `docker compose --profile production build app`   | Construit l'image de production.                |
+| `docker compose --profile production up -d`       | Démarre l'application et la base en production. |
+| `docker compose --profile production logs -f app` | Affiche les logs de l'application.              |
+| `docker compose --profile production down`        | Arrête les conteneurs de production.            |
+
+---
+
+## 📁 Structure du projet
 
 ```text
 projet-gamer-challenges/
 │
-├── prisma/
-│   ├── schema.prisma       # Schéma de données
-│   ├── migrations/         # Historique des migrations
-│   └── seed.ts             # Données de test
+├── .github/                 # Configuration GitHub
+│
+├── http/                    # Requêtes HTTP de test
+│
+├── prisma/                  # Schéma, migrations et configuration des données
 │
 ├── src/
-│   ├── app/                # Pages et routes API (app/api/...)
-│   ├── components/         # Composants React réutilisables
-│   ├── services/           # Logique métier et accès aux données
-│   ├── validation/         # Schémas de validation Zod
-│   └── lib/                # Outils communs (Prisma, auth, JWT, RAWG, YouTube)
+│   ├── app/
+│   │   ├── api/             # Route Handlers de l'API REST
+│   │   ├── cgu/             # Conditions générales d'utilisation
+│   │   ├── confidentialite/ # Politique de confidentialité
+│   │   ├── connexion/       # Page de connexion
+│   │   ├── defis/           # Pages des défis
+│   │   ├── inscription/     # Page d'inscription
+│   │   ├── mentions-legales/# Mentions légales
+│   │   ├── favicon.ico      # Icône du site
+│   │   ├── globals.css      # Styles globaux
+│   │   ├── layout.tsx       # Layout principal de l'application
+│   │   ├── not-found.tsx    # Page 404
+│   │   ├── NotFound.module.css # Styles de la page 404
+│   │   └── page.tsx         # Page d'accueil
+│   │
+│   ├── components/          # Composants réutilisables
+│   ├── generated/           # Client Prisma généré
+│   ├── lib/                 # Utilitaires et configuration
+│   ├── services/            # Logique métier et accès aux données
+│   ├── validation/          # Schémas de validation
+│   └── proxy.ts             # Protection et redirection des routes
 │
-├── .github/                # Configuration GitHub et modèles de PR
-├── .env.example            # Modèle des variables d'environnement
-├── .gitignore              # Fichiers ignorés par Git
-├── docker-compose.yml      # Configuration Docker PostgreSQL
-├── prisma.config.ts        # Configuration Prisma 7
-├── package.json            # Dépendances et scripts npm
-├── package-lock.json       # Verrouillage des dépendances
-├── next.config.ts          # Configuration Next.js
-├── tsconfig.json           # Configuration TypeScript
-└── README.md               # Documentation du projet
+├── .dockerignore            # Fichiers exclus du contexte Docker
+├── .env                     # Variables d'environnement locales (non versionné)
+├── .env.example             # Exemple de configuration
+├── .gitignore               # Fichiers ignorés par Git
+├── docker-compose.yml       # Orchestration des conteneurs Docker
+├── Dockerfile               # Construction de l'image de production
+├── next.config.ts           # Configuration Next.js
+├── package.json             # Dépendances et scripts npm
+├── package-lock.json        # Verrouillage des versions des dépendances
+├── prisma.config.ts         # Configuration Prisma 7
+└── README.md                # Documentation du projet
 ```
 
-## Conventions de l'équipe
+**Remarque :** le dossier `.next/` et `node_modules/` ne sont pas représentés, car ils sont générés automatiquement et ne font pas partie du code source à versionner.
 
-### Branches
+---
 
-- `main` : branche stable, mise à jour en fin de sprint uniquement (PR depuis `dev`).
-- `dev` : branche d'intégration, base de toutes les branches de tâche.
-- `feature/<n° issue>-<sujet>` : une branche par issue (exemple : `feature/3-prisma-schema`).
+## 🌿 Conventions de développement
+
+### Branches Git
+
+- `main` : branche stable.
+- `dev` : branche d'intégration.
+- `feature/<sujet>` : branche dédiée à une fonctionnalité.
+- `fix/<sujet>` : branche dédiée à une correction.
 
 ### Commits
 
-Les messages de commit sont rédigés en anglais, au format `type: message`, à l'impératif.
+Les messages de commit sont rédigés en anglais avec un préfixe indiquant le type de modification :
 
-Types utilisés :
+- `feat:` ajout d'une fonctionnalité.
+- `fix:` correction d'un bug.
+- `docs:` modification de la documentation.
+- `refactor:` réorganisation du code.
+- `test:` ajout ou modification de tests.
+- `chore:` maintenance et configuration.
 
-- `feat:` nouvelle fonctionnalité
-- `fix:` correction
-- `docs:` documentation
-- `chore:` configuration
+Exemples :
 
-Exemple :
-
-```text
-feat: add challenge list page
+```bash
+git commit -m "feat: add game search"
+git commit -m "fix: handle missing game cover"
+git commit -m "docs: update README"
 ```
 
 ### Pull Requests
 
-- Toujours créer les Pull Requests vers `dev` (vérifier la branche de destination avant de créer la PR).
-- Indiquer `Closes #<n°>` dans la description lorsqu'une issue doit être fermée.
-- Chaque PR doit être relue et fusionnée par un autre membre de l'équipe, jamais par son auteur.
-- Aucun push direct sur `main` ni sur `dev`.
-- La branche `main` est mise à jour depuis `dev` à la fin de chaque sprint.
+- Les Pull Requests sont ouvertes vers la branche `dev`.
+- Chaque Pull Request doit être relue par un autre membre de l'équipe.
+- L'auteur d'une Pull Request ne fusionne pas lui-même sa PR.
+- Les fonctionnalités sont développées sur des branches dédiées.
 
 ### Conventions de code
 
-- Prisma est utilisé dans `src/services/` pour les accès aux données.
-- Le client Prisma est initialisé dans `src/lib/`.
-- Utiliser le mot-clé `function` plutôt que les fonctions fléchées.
+- Utiliser `function` plutôt que les fonctions fléchées pour les déclarations de fonctions.
 - Rédiger les commentaires en français.
-- Ne jamais ajouter de secret au dépôt : le fichier `.env` est ignoré par Git ; seul `.env.example` est versionné.
+- Centraliser les accès Prisma dans `src/services/`.
+- Valider les données entrantes avec Zod.
+- Ne jamais exposer les clés API ou les secrets côté client.
 
 ---
 
-**Bon développement sur GamerChallenges !**
+## 👥 Équipe
+
+Projet réalisé dans le cadre de la formation **Concepteur Développeur d'Applications (CDA)**.
+
+| Membre    | Rôle                           |
+| --------- | ------------------------------ |
+| Laureen   | Product Owner · Lead dev front |
+| Alexandre | Scrum Master · Lead dev back   |
+| Arnaud    | Lead dev Git · DevOps          |
+
+---
+
+## 📄 Licence
+
+Projet pédagogique réalisé dans le cadre de la formation CDA.
