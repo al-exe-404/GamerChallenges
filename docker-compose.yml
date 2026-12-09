@@ -1,19 +1,83 @@
 
 services:
+  # ============================================================
+  # BASE DE DONNÉES POSTGRESQL
+  # ============================================================
+
   db:
+    # Image officielle PostgreSQL version 17
     image: postgres:17
+
+    # Nom du conteneur
+    container_name: gamerchallenges-db
+
+    # Variables nécessaires à l'initialisation de PostgreSQL
     environment:
       POSTGRES_USER: gamer
       POSTGRES_PASSWORD: gamer
       POSTGRES_DB: gamerchallenges
+
+    # Redirection du port :
+    # 5433 sur la machine hôte vers 5432 dans le conteneur
     ports:
       - "5433:5432"
+
+    # Volume persistant pour conserver les données
+    # même si le conteneur est supprimé ou recréé
     volumes:
       - db-data:/var/lib/postgresql/data
+
+    # Vérifie régulièrement que PostgreSQL accepte
+    # les connexions avant de démarrer l'application
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U gamer -d gamerchallenges"]
       interval: 5s
+      timeout: 5s
       retries: 10
+
+  # ============================================================
+  # APPLICATION NEXT.JS EN PRODUCTION
+  # ============================================================
+
+  app:
+    # Construction de l'image à partir du Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: gamerchallenges-app
+
+    # Ce service démarre uniquement avec le profil production
+    profiles:
+      - production
+
+    # Attend que PostgreSQL soit réellement disponible
+    depends_on:
+      db:
+        condition: service_healthy
+
+    # Port de l'application Next.js
+    ports:
+      - "3000:3000"
+
+    # Variables d'environnement de production
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: "postgresql://gamer:gamer@db:5432/gamerchallenges"
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET doit être défini dans .env}
+      RAWG_API_KEY: ${RAWG_API_KEY:?RAWG_API_KEY doit être défini dans .env}
+
+    # Exécute les migrations avant de démarrer Next.js
+    # Si les migrations échouent, l'application ne démarre pas
+    command: ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && node server.js"]
+
+    # Redémarre le conteneur en cas d'arrêt inattendu
+    restart: unless-stopped
+
+# ============================================================
+# VOLUMES PERSISTANTS
+# ============================================================
 
 volumes:
   db-data:
