@@ -71,3 +71,71 @@ export async function listChallenges(filters: ListChallengesFilters) {
     },
   };
 }
+
+export async function getChallengeBySlug(slug: string) {
+  return prisma.challenge.findUnique({
+    where: {
+      slug: slug,
+    },
+    select: {
+      id: true,
+      slug: true,
+      title: true,
+      description: true,
+      rules: true,
+      difficulty: true,
+      createdAt: true,
+
+      // Informations du jeu associé au défi
+      game: {
+        select: {
+          name: true,
+          slug: true,
+          coverUrl: true,
+        },
+      },
+
+      // Pseudo de l'auteur (null si son compte a été supprimé)
+      user: {
+        select: {
+          pseudo: true,
+        },
+      },
+
+      // Nombre total de votes et de participations du défi
+      _count: {
+        select: {
+          votes: true,
+          participations: true,
+        },
+      },
+
+      // Liste des participations
+      participations: {
+        orderBy: {
+          createdAt: "desc",
+        },
+        select: {
+          id: true,
+          youtubeId: true,
+          comment: true,
+          createdAt: true,
+
+          // Auteur de la participation
+          user: {
+            select: {
+              pseudo: true,
+            },
+          },
+
+          // Nombre de votes de cette participation
+          _count: {
+            select: {
+              votes: true,
+            },
+          },
+        },
+      },
+    },
+  });
+}

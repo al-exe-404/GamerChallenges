@@ -2,6 +2,18 @@ import type { NextConfig } from "next";
 
 // Configuration volontairement minimale : on ajoutera des options seulement quand on en aura besoin
 // (par exemple les domaines autorisés pour les images RAWG avec next/image).
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  output: "standalone",
+
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "media.rawg.io",
+        pathname: "/media/**",
+      },
+    ],
+  },
+};
 
 export default nextConfig;
