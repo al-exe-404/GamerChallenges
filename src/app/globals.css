@@ -84,6 +84,14 @@ main {
     flex: 1;
 }
 
+/* Curseur personnalisé sur les éléments cliquables */
+a,
+button:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+label:has(input[type="checkbox"]:not(:disabled)) {
+    cursor: url("/sword-cursor.svg") 3 3, pointer;
+}
+
 
 
 

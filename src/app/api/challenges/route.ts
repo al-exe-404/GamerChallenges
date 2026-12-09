@@ -1,8 +1,18 @@
 // Liste des défis : publique, avec filtres, tri et pagination dans l'URL
 import { NextResponse, type NextRequest } from "next/server";
 import { StatusCodes } from "http-status-codes";
-import { listChallengesSchema } from "@/validation/challenge.schema";
-import { listChallenges } from "@/services/challenge.service";
+import { Prisma } from "@/generated/prisma/client";
+import { listChallengesSchema, createChallengeSchema } from "@/validation/challenge.schema";
+import { listChallenges, createChallenge } from "@/services/challenge.service";
+import { getPublicUserById } from "@/services/auth.service";
+import { getSessionFromRequest } from "@/lib/session";
+
+const SERVER_ERROR_MESSAGE = "Une erreur est survenue, réessaie plus tard.";
+const NOT_CONNECTED_MESSAGE = "Tu dois être connecté pour proposer un défi.";
+
+// ─────────────────────────────────────────────
+// GET /api/challenges : liste des défis (publique)
+// ─────────────────────────────────────────────
 
 export async function GET(request: NextRequest) {
   try {
@@ -30,7 +40,96 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error(error);
     return NextResponse.json(
-      { error: "Une erreur est survenue, réessaie plus tard." },
+      { error: SERVER_ERROR_MESSAGE },
+      { status: StatusCodes.INTERNAL_SERVER_ERROR }
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+// POST /api/challenges : proposer un défi (membres connectés)
+// ─────────────────────────────────────────────
+
+export async function POST(request: NextRequest) {
+  try {
+    // 1. Qui fait la demande ? On lit le jeton du cookie
+    const session = await getSessionFromRequest(request);
+
+    if (!session) {
+      return NextResponse.json({
+        error: NOT_CONNECTED_MESSAGE
+      }, {
+        status: StatusCodes.UNAUTHORIZED
+      });
+    }
+
+    // 2. Le compte existe-t-il toujours ? (il a pu être supprimer depuis la création du jeton)
+    const user = await getPublicUserById(session.userId);
+
+    if (!user) {
+      return NextResponse.json({
+        error: NOT_CONNECTED_MESSAGE
+      }, {
+        status: StatusCodes.UNAUTHORIZED
+      });
+    }
+
+    // 3. Les données du formulaire sont-elles valides ?
+    const body = await request.json().catch(function () {
+      return null;
+    });
+
+    const result = createChallengeSchema.safeParse(body);
+
+    if (!result.success) {
+      return NextResponse.json(
+        {
+          error: "Certaines informations ne sont pas valides.",
+          details: result.error.issues.map(function (issue) {
+            return {
+              field: issue.path.join("."),
+              message: issue.message
+            };
+          }),
+        },
+        { status: StatusCodes.BAD_REQUEST }
+      );
+    }
+
+    // 4. Création : l'auteur est l'utilisateur connecté, jamais une valeur du formulaire
+    // (un pirate pourrait envoyer un userId d'un autre membre)
+    const creation = await createChallenge(result.data, user.id);
+
+    if (creation.status === "game-not-found") {
+      const message = "Ce jeu est introuvable. Recherche-le à nouveau.";
+      return NextResponse.json(
+        { error: message, details: [{ field: "gameId", message: message }] },
+        { status: StatusCodes.BAD_REQUEST }
+      );
+    }
+
+    if (creation.status === "duplicate") {
+      // 409 + slug du défi existant : le front peut afficher un lien "Va le relever"
+      const message = "Ce défi existe déjà pour ce jeu";
+      return NextResponse.json(
+        { error: message, existingSlug: creation.slug, details: [{ field: "title", message: message }] },
+        { status: StatusCodes.CONFLICT }
+      );
+    }
+
+    return NextResponse.json({ challenge: creation.challenge }, { status: StatusCodes.CREATED });
+  } catch (error) {
+    // P2002 = contrainte unique violée : deux défis avec le même slug créés au même instant
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return NextResponse.json(
+        { error: "Un défi avec un titre très proche vient d'être créé. Réessaie." },
+        { status: StatusCodes.CONFLICT }
+      );
+    }
+
+    console.error(error);
+    return NextResponse.json(
+      { error: SERVER_ERROR_MESSAGE },
       { status: StatusCodes.INTERNAL_SERVER_ERROR }
     );
   }

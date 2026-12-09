@@ -4,16 +4,17 @@ import type { NextConfig } from "next";
 // (par exemple les domaines autorisés pour les images RAWG avec next/image).
 const nextConfig: NextConfig = {
   output: "standalone",
-
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "media.rawg.io",
-        pathname: "/media/**",
-      },
-    ],
-  },
+// Autorise les images des jeux vidéo provenant de RAWG
+const nextConfig: NextConfig = {
+    images: {
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: "media.rawg.io",
+                pathname: "/media/**",
+            },
+        ],
+    },
 };
 
 export default nextConfig;

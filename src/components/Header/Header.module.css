@@ -17,6 +17,13 @@
     font-weight: 700;
     color: var(--color-heading);
     text-decoration: none;
+    transition: transform 0.2s ease;
+transform-origin: left center;
+}
+
+/* Agrandissement du logo au survol */
+.logo:hover {
+  transform: scale(1.05);
 }
 
 /* Bouton du menu burger */
@@ -86,7 +93,7 @@
 }
 
 /* Adaptation aux écrans de 700 px et plus */
-@media (min-width: 700px) {
+@media (min-width: 1024px) {
     .header {
         flex-wrap: nowrap;
         padding: var(--space-4) var(--space-5);
@@ -112,4 +119,120 @@
     .navigation a {
         text-align: start;
     }
+}
+
+/* Conteneur du bouton de déconnexion */
+.logoutContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Bouton de déconnexion */
+.logout {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Survol du bouton de déconnexion */
+.logout:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+    color: var(--color-bg);
+}
+
+/* Bouton désactivé pendant la requête */
+.logout:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Message d'erreur de déconnexion */
+.logoutError {
+    margin: var(--space-2) 0 0;
+    color: var(--color-error);
+    font-size: 0.875rem;
+}
+
+/* Adaptation du header sur ordinateur */
+@media (min-width: 1024px) {
+    .logoutContainer {
+        position: relative;
+    }
+
+    .logoutError {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 10;
+        width: 220px;
+        padding: var(--space-3);
+        background: var(--color-surface);
+        border: 1px solid var(--color-error);
+        border-radius: var(--radius);
+    }
+}
+
+/* Alignement du logo et de son icône */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Carré vert contenant la manette */
+.logoIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--color-primary);
+    color: var(--color-heading);
+    border-radius: var(--radius);
+}
+
+/* Taille de l'icône du logo */
+.logoIcon svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Alignement des liens et de leurs icônes */
+.navigation a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+/* Taille des icônes de navigation */
+.navigation a svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Icône du menu burger */
+.menuButton svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+/* Respect des préférences de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    transition: none;
+  }
+
+  .logo:hover {
+    transform: none;
+  }
 }

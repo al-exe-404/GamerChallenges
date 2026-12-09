@@ -1,0 +1,147 @@
+/* Conteneur du défi récent */
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--color-accent);
+}
+
+/* Organisation de la carte : mobile first */
+.cardLink {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+/* Supprime le contour du lien au profit de celui de la carte */
+.cardLink:focus-visible {
+    outline: none;
+}
+
+/* Affiche le focus autour de la carte entière */
+.card:has(.cardLink:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Miniature du jeu */
+.imageWrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.coverImage {
+    object-fit: cover;
+}
+
+.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        var(--color-surface),
+        #254437
+    );
+    color: var(--color-muted);
+}
+
+.placeholder svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Informations principales */
+.content {
+    min-width: 0;
+}
+
+.content h3 {
+    margin: 0 0 var(--space-1);
+    color: var(--color-heading);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.content p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+/* Difficulté et date */
+.metadata {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.75rem;
+}
+
+.metadata time {
+    color: var(--color-muted);
+}
+
+.difficulty {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.difficulty svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Couleurs des difficultés */
+.easy {
+    color: #8bcb9b;
+}
+
+.medium {
+    color: #e9c46a;
+}
+
+.hard {
+    color: #f29b68;
+}
+
+.extreme {
+    color: var(--color-error);
+}
+
+/* Tablette et ordinateur */
+@media (min-width: 700px) {
+    .cardLink {
+        grid-template-columns: 80px minmax(0, 1fr) auto;
+        padding: var(--space-4);
+    }
+
+    .metadata {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+}

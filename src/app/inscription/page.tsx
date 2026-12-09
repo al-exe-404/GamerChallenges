@@ -215,20 +215,11 @@ export default function InscriptionPage() {
                             autoComplete="email"
                             aria-invalid={!!fieldErrors.email?.length}
                             aria-describedby={
-                                fieldErrors.email?.length
-                                    ? "email-rules email-errors"
-                                    : "email-rules"
+                                fieldErrors.email?.length ? "email-errors" : undefined
                             }
                             required
                         />
                     </div>
-
-                    <p
-                        id="email-rules"
-                        className={styles.fieldRules}
-                    >
-                        Adresse email valide.
-                    </p>
 
                     {!!fieldErrors.email?.length && (
                         <div id="email-errors">
@@ -413,7 +404,7 @@ export default function InscriptionPage() {
                             J&apos;accepte les
                         </label>{" "}
 
-                        <Link href="/cgu">
+                        <Link href="/cgu" target="_blank" rel="noopener noreferrer">
                             conditions générales d&apos;utilisation
                         </Link>.
 
@@ -459,7 +450,7 @@ export default function InscriptionPage() {
                             J&apos;accepte la
                         </label>{" "}
 
-                        <Link href="/confidentialite">
+                        <Link href="/confidentialite" target="_blank" rel="noopener noreferrer">
                             politique de confidentialité
                         </Link>.
 

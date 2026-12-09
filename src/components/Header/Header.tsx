@@ -1,72 +1,24 @@
-"use client";
+import { cookies } from "next/headers";
+import { AUTH_COOKIE_NAME } from "@/lib/session";
+import { verifyToken } from "@/lib/jwt";
+import HeaderClient from "./HeaderClient";
 
-import { useState } from "react";
-import Link from "next/link";
-import styles from "./Header.module.css";
+// Composant serveur : vérifie l'état de connexion
+export default async function Header() {
+    // Récupère les cookies de la requête
+    const cookieStore = await cookies();
 
-export default function Header() {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    // Récupère le jeton d'authentification
+    const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
 
-    // Ouvre ou ferme le menu burger
-    function toggleMenu() {
-        setIsMenuOpen(!isMenuOpen);
-    }
+    // Vérifie le jeton s'il existe
+    const session = token ? await verifyToken(token) : null;
 
-    // Ferme le menu lors de la sélection d'un lien
-    function closeMenu() {
-        setIsMenuOpen(false);
-    }
+    // Détermine si l'utilisateur est connecté
+    const isAuthenticated = session !== null;
 
+    // Transmet l'état de connexion au composant client
     return (
-        <header className={styles.header}>
-            <Link
-                href="/"
-                className={styles.logo}
-                onClick={closeMenu}
-            >
-                GamerChallenges
-            </Link>
-
-            <button
-                type="button"
-                className={styles.menuButton}
-                onClick={toggleMenu}
-                aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-                aria-expanded={isMenuOpen}
-                aria-controls="main-navigation"
-            >
-                {isMenuOpen ? "✕" : "☰"}
-            </button>
-
-            <nav
-                id="main-navigation"
-                className={`${styles.navigation} ${isMenuOpen ? styles.navigationOpen : ""}`}
-                aria-label="Navigation principale"
-            >
-                <Link href="/defis" onClick={closeMenu}>
-                    Défis
-                </Link>
-
-                <Link href="/classement" onClick={closeMenu}>
-                    Classement
-                </Link>
-
-                <Link
-                    href="/connexion"
-                    className={styles.login}
-                    onClick={closeMenu}
-                >
-                    Connexion
-                </Link>
-
-                <Link
-                    href="/inscription"
-                    className={styles.register}
-                    onClick={closeMenu}
-                >
-                    Inscription
-                </Link>
-            </nav>
-        </header>
+        <HeaderClient isAuthenticated={isAuthenticated} />
     );
 }

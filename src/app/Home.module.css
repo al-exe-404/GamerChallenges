@@ -1,0 +1,285 @@
+/* Conteneur principal de la page d'accueil */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Bannière principale */
+.hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.heroContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Petit titre au-dessus du titre principal */
+.heroLabel {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Titre principal */
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    color: var(--color-heading);
+}
+
+/* Description */
+.heroDescription {
+    margin: 0;
+    color: var(--color-muted);
+    line-height: 1.6;
+    max-width: 550px;
+}
+
+/* Conteneur des boutons */
+.heroActions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+/* Propriétés communes aux deux boutons */
+.primaryButton,
+.secondaryButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+/* Bouton vert */
+.primaryButton {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+.primaryButton:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* Bouton ambré */
+.secondaryButton {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+}
+
+.secondaryButton:hover {
+    background-color: var(--color-accent-hover);
+}
+
+/* Taille des icônes */
+.heroActions svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* Conteneur de l'illustration */
+.heroVisual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Illustration responsive */
+.heroImage {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+}
+
+/* Présentation des trois étapes */
+.steps {
+    margin-top: var(--space-5);
+}
+
+/* Liste des étapes : mobile first */
+.stepsList {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Carte explicative */
+.stepCard {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+/* Numéro de l'étape */
+.stepNumber {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: rgba(36, 121, 75, 0.3);
+    color: var(--color-heading);
+    font-weight: 700;
+}
+
+/* Titre de la carte */
+.stepContent h2 {
+    margin: 0 0 var(--space-1);
+    font-size: 1rem;
+    color: var(--color-heading);
+}
+
+/* Description de la carte */
+.stepContent p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+}
+
+/* Section des défis */
+.challengesSection {
+    margin-top: var(--space-6);
+}
+
+/* Titre de section et lien */
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.sectionHeader h2 {
+    margin: 0;
+    color: var(--color-heading);
+    font-size: 1.5rem;
+}
+
+.sectionLink {
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.sectionLink:hover {
+    text-decoration: underline;
+}
+
+/* Grille des défis : mobile first */
+.challengesGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+}
+
+/* Message en l'absence de défis */
+.emptyState {
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-muted);
+    text-align: center;
+}
+
+/* Liste des défis récents */
+.recentList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+/* Message en cas d'échec de récupération des défis */
+.errorState {
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-card);
+    color: var(--color-error);
+    text-align: center;
+}
+
+
+
+
+/* Version tablette */
+@media (min-width: 700px) {
+    .hero {
+        flex-direction: row;
+        align-items: center;
+        padding: var(--space-7);
+    }
+
+    .heroContent {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .heroVisual {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .heroActions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .stepsList {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .challengesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+}
+
+/* Affichage sur ordinateur */
+@media (min-width: 1024px) {
+    .challengesGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Accessibilité : réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+
+    .primaryButton,
+    .secondaryButton {
+        transition: none;
+    }
+}
