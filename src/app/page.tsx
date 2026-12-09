@@ -63,7 +63,7 @@ export default async function HomePage() {
                         </Link>
 
                         <Link
-                            href="/defis/proposer"
+                            href="/defis/nouveau"
                             className={styles.secondaryButton}
                         >
                             <Plus aria-hidden="true" />

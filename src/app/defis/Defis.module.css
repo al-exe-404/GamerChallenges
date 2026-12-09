@@ -91,10 +91,50 @@
     text-align: center;
 }
 
+/* Navigation du tri */
+.sortNavigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+}
 
+/* Liens de tri */
+.sortLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
 
+.sortLink:hover {
+    border-color: var(--color-accent);
+    color: var(--color-heading);
+}
 
+/* Tri actuellement sélectionné */
+.sortActive {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-text);
+}
 
+/* Message en cas d'erreur de récupération */
+.errorState {
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-card);
+    color: var(--color-error);
+    text-align: center;
+}
 
 
 
