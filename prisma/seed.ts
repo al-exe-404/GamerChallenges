@@ -25,22 +25,25 @@ const users = [
 // "as const" : TypeScript garde la valeur exacte ("admin") au lieu de string,
 // ce qui correspond au type de l'enum Role attendu par Prisma
 
-// rawgId négatifs = faux identifiants, jamais en conflit avec un vrai jeu RAWG
+// rawgId et slug réels de RAWG (copiés tels quels, même avec une faute comme "fornite") :
+// une recherche RAWG reconnaît ces jeux par leur rawgId et les met à jour au lieu de les dupliquer,
+// et aucun autre jeu (ex. Hades (2016), slug "hades") ne peut les écraser par le slug
 const games = [
-  { rawgId: -1, name: "Elden Ring", slug: "elden-ring", coverUrl:"https://media.rawg.io/media/games/b29/b294fdd866dcdb643e7bab370a552855.jpg" },
-  { rawgId: -2, name: "Celeste", slug: "celeste", coverUrl:"https://media.rawg.io/media/games/594/59487800889ebac294c7c2c070d02356.jpg" },
-  { rawgId: -3, name: "Hollow Knight", slug: "hollow-knight", coverUrl:"https://media.rawg.io/media/games/4cf/4cfc6b7f1850590a4634b08bfab308ab.jpg" },
-  { rawgId: -4, name: "Mario Kart 8", slug: "mario-kart-8", coverUrl:"https://media.rawg.io/media/games/7df/7dfbdcb58a03fcddc68479454fc1f7de.jpg" },
-  { rawgId: -5, name: "Minecraft", slug: "minecraft", coverUrl:"https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg" },
-  { rawgId: -6, name: "Hades", slug: "hades", coverUrl:"https://media.rawg.io/media/games/1f4/1f47a270b8f241e4676b14d39ec620f7.jpg" },
-  { rawgId: -7, name: "Fortnite", slug: "fortnite", coverUrl:"https://media.rawg.io/media/games/dcb/dcbb67f371a9a28ea38ffd73ee0f53f3.jpg" },
-  { rawgId: -8, name: "Super Mario Odyssey", slug: "super-mario-odyssey", coverUrl:"https://media.rawg.io/media/games/267/267bd0dbc496f52692487d07d014c061.jpg" },
+  { rawgId: 326243, name: "Elden Ring", slug: "elden-ring", coverUrl: "https://media.rawg.io/media/games/b29/b294fdd866dcdb643e7bab370a552855.jpg" },
+  { rawgId: 22121, name: "Celeste", slug: "celeste", coverUrl: "https://media.rawg.io/media/games/594/59487800889ebac294c7c2c070d02356.jpg" },
+  { rawgId: 9767, name: "Hollow Knight", slug: "hollow-knight", coverUrl: "https://media.rawg.io/media/games/4cf/4cfc6b7f1850590a4634b08bfab308ab.jpg" },
+  { rawgId: 27976, name: "Mario Kart 8", slug: "mario-kart-8", coverUrl: "https://media.rawg.io/media/games/7df/7dfbdcb58a03fcddc68479454fc1f7de.jpg" },
+  { rawgId: 22509, name: "Minecraft", slug: "minecraft", coverUrl: "https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg" },
+  { rawgId: 274755, name: "Hades", slug: "hades-2018", coverUrl: "https://media.rawg.io/media/games/1f4/1f47a270b8f241e4676b14d39ec620f7.jpg" },
+  { rawgId: 47137, name: "Fortnite Battle Royale", slug: "fornite-battle-royale", coverUrl: "https://media.rawg.io/media/games/dcb/dcbb67f371a9a28ea38ffd73ee0f53f3.jpg" },
+  { rawgId: 28026, name: "Super Mario Odyssey", slug: "super-mario-odyssey", coverUrl: "https://media.rawg.io/media/games/267/267bd0dbc496f52692487d07d014c061.jpg" },
 ];
 
+// Slugs des défis au même format que la route de création : slugify("<slug du jeu> <titre>")
 const challenges = [
   {
     title: "Finir le jeu sans armure",
-    slug: "finir-elden-ring-sans-armure",
+    slug: "elden-ring-finir-le-jeu-sans-armure",
     gameSlug: "elden-ring",
     authorPseudo: "al-exe-404",
     difficulty: "extreme" as const,
@@ -58,7 +61,7 @@ const challenges = [
   },
   {
     title: "Battre le Radiance sans soin",
-    slug: "hollow-knight-radiance-sans-soin",
+    slug: "hollow-knight-battre-le-radiance-sans-soin",
     gameSlug: "hollow-knight",
     authorPseudo: "ArnaudB",
     difficulty: "hard" as const,
@@ -67,7 +70,7 @@ const challenges = [
   },
   {
     title: "Tour complet sans saut",
-    slug: "mario-kart-8-tour-sans-saut",
+    slug: "mario-kart-8-tour-complet-sans-saut",
     gameSlug: "mario-kart-8",
     authorPseudo: "Laulau",
     difficulty: "medium" as const,
@@ -85,8 +88,8 @@ const challenges = [
   },
   {
     title: "Any% en moins de 2 h",
-    slug: "hades-any-pourcent-moins-de-2h",
-    gameSlug: "hades",
+    slug: "hades-2018-any-en-moins-de-2-h",
+    gameSlug: "hades-2018",
     authorPseudo: "ArnaudB",
     difficulty: "hard" as const,
     description: "S'échapper des Enfers une première fois en moins de deux heures de jeu.",
@@ -94,8 +97,8 @@ const challenges = [
   },
   {
     title: "Gagner sans construire",
-    slug: "fortnite-gagner-sans-construire",
-    gameSlug: "fortnite",
+    slug: "fornite-battle-royale-gagner-sans-construire",
+    gameSlug: "fornite-battle-royale",
     authorPseudo: "Laulau",
     difficulty: "medium" as const,
     description: "Remporter une partie solo en mode classique sans poser une seule construction.",
@@ -103,7 +106,7 @@ const challenges = [
   },
   {
     title: "Finir sans ramasser de pièce",
-    slug: "mario-odyssey-sans-piece",
+    slug: "super-mario-odyssey-finir-sans-ramasser-de-piece",
     gameSlug: "super-mario-odyssey",
     authorPseudo: "al-exe-404",
     difficulty: "extreme" as const,
@@ -113,11 +116,12 @@ const challenges = [
 ];
 
 // Participations : un pseudo + le slug du défi relevé + l'identifiant YouTube (11 caractères)
+// (vidéo de test provisoire : à remplacer par de vrais gameplays avant la démo)
 const participations = [
-  { pseudo: "Laulau", challengeSlug: "finir-elden-ring-sans-armure", youtubeId: "dQw4w9WgXcQ", comment: "Le boss final m'a pris 40 essais !" },
-  { pseudo: "ArnaudB", challengeSlug: "finir-elden-ring-sans-armure", youtubeId: "dQw4w9WgXcQ", comment: "Run complète en une soirée." },
+  { pseudo: "Laulau", challengeSlug: "elden-ring-finir-le-jeu-sans-armure", youtubeId: "dQw4w9WgXcQ", comment: "Le boss final m'a pris 40 essais !" },
+  { pseudo: "ArnaudB", challengeSlug: "elden-ring-finir-le-jeu-sans-armure", youtubeId: "dQw4w9WgXcQ", comment: "Run complète en une soirée." },
   { pseudo: "al-exe-404", challengeSlug: "celeste-chapitre-7-sans-mourir", youtubeId: "dQw4w9WgXcQ", comment: null },
-  { pseudo: "ArnaudB", challengeSlug: "mario-kart-8-tour-sans-saut", youtubeId: "dQw4w9WgXcQ", comment: "Rainbow Road, évidemment." },
+  { pseudo: "ArnaudB", challengeSlug: "mario-kart-8-tour-complet-sans-saut", youtubeId: "dQw4w9WgXcQ", comment: "Rainbow Road, évidemment." },
 ];
 
 // ─────────────────────────────────────────────
@@ -203,11 +207,11 @@ async function main() {
   // createMany : insère plusieurs lignes en une seule requête SQL
   await prisma.challengeVote.createMany({
     data: [
-      { userId: userIds["ArnaudB"], challengeId: challengeIds["finir-elden-ring-sans-armure"] },
-      { userId: userIds["Laulau"], challengeId: challengeIds["finir-elden-ring-sans-armure"] },
+      { userId: userIds["ArnaudB"], challengeId: challengeIds["elden-ring-finir-le-jeu-sans-armure"] },
+      { userId: userIds["Laulau"], challengeId: challengeIds["elden-ring-finir-le-jeu-sans-armure"] },
       { userId: userIds["al-exe-404"], challengeId: challengeIds["celeste-chapitre-7-sans-mourir"] },
       { userId: userIds["ArnaudB"], challengeId: challengeIds["celeste-chapitre-7-sans-mourir"] },
-      { userId: userIds["Laulau"], challengeId: challengeIds["hades-any-pourcent-moins-de-2h"] },
+      { userId: userIds["Laulau"], challengeId: challengeIds["hades-2018-any-en-moins-de-2-h"] },
     ],
   });
 
