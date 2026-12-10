@@ -111,11 +111,26 @@ export default function ConfidentialitePage() {
           content: (
             <>
               <p>
-                Les données sont accessibles aux personnes habilitées à
-                administrer et maintenir le service, dans la limite de leurs
-                besoins. Le nom et les coordonnées des prestataires
-                d’hébergement et de base de données devront être ajoutés
-                lorsqu’ils seront choisis pour la production.
+                Les données nécessaires au fonctionnement de GamerChallenges
+                sont hébergées par les prestataires techniques suivants :
+              </p>
+              <ul>
+                <li>
+                  <strong>Render :</strong> hébergement de l’application web
+                  GamerChallenges.
+                </li>
+                <li>
+                  <strong>Neon :</strong> hébergement et gestion de la base de
+                  données PostgreSQL utilisée par la plateforme.
+                </li>
+              </ul>
+              <p>
+                Ces prestataires peuvent traiter des données personnelles dans
+                le cadre des services qu’ils fournissent. Les modalités de
+                traitement, les conditions contractuelles et les éventuels
+                transferts de données hors de l’Union européenne doivent être
+                vérifiés au regard de leurs engagements respectifs et de la
+                réglementation applicable.
               </p>
               <p>
                 <strong>RAWG :</strong> le service est interrogé pour rechercher
