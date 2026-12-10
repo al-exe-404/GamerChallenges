@@ -92,3 +92,48 @@ POST {{url}}/auth/logout
 
 ### ❌ Qui suis-je après déconnexion ? (401)
 GET {{url}}/auth/me
+
+
+### ─────────── LIMITE DE TENTATIVES (à lancer dans l'ordre, serveur fraîchement redémarré) ───────────
+
+### ❌ Échec 1/5 (401)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "arnaud@gamerchallenges.test", "password": "MauvaisMotDePasse1!" }
+
+### ❌ Échec 2/5 (401)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "arnaud@gamerchallenges.test", "password": "MauvaisMotDePasse1!" }
+
+### ❌ Échec 3/5 (401)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "arnaud@gamerchallenges.test", "password": "MauvaisMotDePasse1!" }
+
+### ❌ Échec 4/5 (401)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "arnaud@gamerchallenges.test", "password": "MauvaisMotDePasse1!" }
+
+### ❌ Échec 5/5 (401)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "ARNAUD@gamerchallenges.test", "password": "MauvaisMotDePasse1!" }
+
+### 🛡️ 6e tentative, même avec le BON mot de passe : bloqué (429 + en-tête Retry-After)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "arnaud@gamerchallenges.test", "password": "Motdepasse123!" }
+
+### ✅ Un autre compte n'est pas bloqué (200)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "laureen@gamerchallenges.test", "password": "Motdepasse123!" }
