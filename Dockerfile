@@ -149,16 +149,17 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 # ------------------------------------------------------------
-# CONFIGURATION DE L'ENVIRONNEMENT D'EXÉCUTION
+# DÉMARRAGE DE L'APPLICATION
 # ------------------------------------------------------------
 
-# Utilise l'utilisateur standard nextjs au lieu de root.
-USER nextjs
-
-# Indique que l'application écoute sur le port 3000.
+# Indique le port utilisé par le conteneur.
 EXPOSE 3000
 
-# Lance le serveur de production généré par Next.js.
+# Exécute les migrations Prisma avant de démarrer Next.js.
+# La commande utilise DATABASE_URL pour accéder à Neon.
+# Si les migrations échouent, l'application ne démarre pas.
 #
-# Le fichier server.js est créé dans le dossier standalone.
-CMD ["node", "server.js"]
+# exec permet au serveur Node.js de recevoir correctement
+# les signaux d'arrêt du conteneur.
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && exec node server.js"]
+
