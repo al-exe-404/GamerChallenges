@@ -15,11 +15,17 @@ export default function HeaderClient({
     isAuthenticated,
 }: HeaderClientProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    // Compteur permettant de relancer les étincelles à chaque clic
+    const [sparkCount, setSparkCount] = useState(0);
 
-    // Ouvre ou ferme le menu burger
+    // Ouvre ou ferme le menu burger et déclenche les étincelles
     function toggleMenu() {
         setIsMenuOpen(function (previous) {
             return !previous;
+        });
+
+        setSparkCount(function (previous) {
+            return previous + 1;
         });
     }
 
@@ -55,6 +61,24 @@ export default function HeaderClient({
                     <X aria-hidden="true" />
                 ) : (
                     <Menu aria-hidden="true" />
+                )}
+
+                {/* Étincelles décoratives déclenchées à chaque clic */}
+                {sparkCount > 0 && (
+                    <span
+                        key={sparkCount}
+                        className={styles.sparkles}
+                        aria-hidden="true"
+                    >
+                        {Array.from({ length: 8 }, (_, index) => (
+                            <span
+                                key={index}
+                                className={styles.sparkle}
+                            >
+                                ✦
+                            </span>
+                        ))}
+                    </span>
                 )}
             </button>
 

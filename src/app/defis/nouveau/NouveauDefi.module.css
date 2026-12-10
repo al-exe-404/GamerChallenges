@@ -1,0 +1,538 @@
+/* Conteneur principal de la page */
+.page {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--space-4);
+}
+
+/* Fil d'Ariane */
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.breadcrumb a {
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: var(--color-accent);
+}
+
+.breadcrumb [aria-current="page"] {
+    color: var(--color-heading);
+}
+
+/* En-tête de la page */
+.heading {
+    margin-bottom: var(--space-4);
+}
+
+.heading h1 {
+    margin: 0 0 var(--space-2);
+    color: var(--color-heading);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.heading p {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+/* Organisation générale : mobile first */
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+}
+
+/* Conteneur du formulaire */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    min-width: 0;
+}
+
+/* Organisation des champs */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.field label,
+.difficultyField legend {
+    color: var(--color-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Apparence des champs de saisie */
+.field input,
+.field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    background-color: #15262c;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: var(--color-muted);
+}
+
+/* Focus des champs */
+.field input:focus,
+.field textarea:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Redimensionnement vertical uniquement */
+.field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Textes d'aide */
+.help {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* Champ de recherche du jeu */
+.searchWrapper {
+    position: relative;
+}
+
+.searchWrapper svg {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--color-muted);
+    pointer-events: none;
+}
+
+.searchWrapper input {
+    padding-left: 40px;
+}
+
+/* Groupe des difficultés */
+.difficultyField {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.difficultyField legend {
+    margin-bottom: var(--space-2);
+}
+
+/* Organisation des choix */
+.difficultyOptions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+}
+
+/* Bouton de sélection d'une difficulté */
+.difficultyOption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.difficultyOption:hover {
+    border-color: var(--color-accent);
+}
+
+/* Difficulté sélectionnée */
+.difficultyOption:has(input:checked) {
+    border-color: var(--color-accent);
+}
+
+.difficultyOption input {
+    margin: 0;
+    accent-color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+/* Navigation au clavier */
+.difficultyOption:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Organisation des boutons */
+.actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2);
+}
+
+.cancelButton,
+.submitButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Bouton d'annulation */
+.cancelButton {
+    background-color: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-heading);
+}
+
+.cancelButton:hover {
+    border-color: var(--color-accent);
+}
+
+/* Bouton de publication */
+.submitButton {
+    background-color: #26764d;
+    border: 1px solid transparent;
+    color: #ffffff;
+}
+
+.submitButton:not(:disabled):hover {
+    background-color: #31875c;
+}
+
+.submitButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.submitButton svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Colonne latérale */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+/* Encadré des conseils */
+.advice {
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+}
+
+.advice h2 {
+    margin: 0 0 var(--space-2);
+    color: var(--color-heading);
+    font-size: 1rem;
+}
+
+.advice ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+/* Titre de l'aperçu */
+.preview h2 {
+    margin: 0 0 var(--space-3);
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Carte d'aperçu */
+.previewCard {
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+/* Illustration de remplacement */
+.previewImage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(
+        135deg,
+        var(--color-surface),
+        #254437
+    );
+    color: var(--color-muted);
+}
+
+.previewImage svg {
+    width: 56px;
+    height: 56px;
+}
+
+/* Nom du jeu */
+.gameName {
+    position: absolute;
+    bottom: var(--space-2);
+    left: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    background-color: rgba(11, 25, 19, 0.9);
+    color: var(--color-heading);
+    border-radius: var(--radius);
+    font-size: 0.75rem;
+}
+
+/* Contenu de la carte */
+.previewContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-3);
+}
+
+.previewContent h3 {
+    margin: 0;
+    color: var(--color-heading);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+/* Difficulté et votes */
+.previewDetails {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+}
+
+.votes {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.votes svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-accent);
+}
+
+/* Liste des suggestions de jeux */
+.suggestions {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: 240px;
+    overflow-y: auto;
+    background-color: #15262c;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+/* Séparation des résultats */
+.suggestions li + li {
+    border-top: 1px solid var(--color-border);
+}
+
+/* Bouton de sélection d'un jeu */
+.suggestion {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-2);
+    background-color: transparent;
+    border: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.suggestion:hover,
+.suggestion:focus-visible {
+    background-color: var(--color-surface);
+}
+
+.suggestion:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+/* Miniature du jeu dans les suggestions */
+.gameThumbnail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 32px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+}
+
+.gameThumbnail svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-muted);
+}
+
+/* Image du jeu */
+.coverImage {
+    object-fit: cover;
+}
+
+/* Confirmation du jeu sélectionné */
+.selectedGame {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    color: #8bcb9b;
+    font-size: 0.875rem;
+}
+
+.selectedGame svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* Messages d'erreur sous les champs */
+.fieldError {
+    margin: 0;
+    color: var(--color-error);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Bordure des champs invalides */
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+/* Encadré des erreurs générales */
+.errorBox {
+    padding: var(--space-3);
+    background-color: rgba(251, 113, 133, 0.08);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius);
+    color: var(--color-error);
+    font-size: 0.875rem;
+}
+
+.errorBox p {
+    margin: 0;
+}
+
+.errorBox a {
+    display: inline-block;
+    margin-top: var(--space-2);
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Empêche les noms de jeux trop longs de déborder */
+.gameName {
+    max-width: calc(100% - 16px);
+    overflow-wrap: anywhere;
+}
+
+/* Boutons radio adaptés au thème sombre */
+.difficultyOption input {
+    color-scheme: dark;
+}
+
+
+
+
+
+/* Adaptation aux tablettes */
+@media (min-width: 700px) {
+    .page {
+        padding: 32px;
+    }
+
+    .difficultyOptions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .actions {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+}
+
+/* Adaptation aux ordinateurs */
+@media (min-width: 1024px) {
+    .layout {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .form {
+        padding: 24px;
+    }
+
+    .difficultyOptions {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .difficultyOption {
+        padding: 8px;
+        gap: 6px;
+        font-size: 0.75rem;
+    }
+}
+
