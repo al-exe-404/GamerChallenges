@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Gamepad2, Heart, Signal } from "lucide-react";
+import { Gamepad2, Heart } from "lucide-react";
 import styles from "./ChallengeCard.module.css";
-import { difficultyLabels, type Difficulty } from "@/lib/difficulty";
+import { type Difficulty } from "@/lib/difficulty";
+import DifficultyBadge from "@/components/DifficultyBadge/DifficultyBadge";
 
 // Les données nécessaires à l'affichage d'une carte
 type ChallengeCardProps = {
@@ -62,12 +63,7 @@ export default function ChallengeCard({
                     <div className={styles.details}>
 
                         {/* Niveau de difficulté */}
-                        <span
-                            className={`${styles.difficulty} ${styles[difficulty]}`}
-                        >
-                            <Signal aria-hidden="true" />
-                            {difficultyLabels[difficulty]}
-                        </span>
+                        <DifficultyBadge difficulty={difficulty} />
 
                         {/* Nombre de votes */}
                         <span
