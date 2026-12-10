@@ -1,0 +1,61 @@
+/* Affichage du niveau de difficulté */
+.difficulty {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Conteneur des quatre barres */
+.bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Apparence des barres inactives */
+.bar {
+    width: 4px;
+    background-color: #506065;
+    border-radius: 1px;
+}
+
+/* Hauteur progressive des barres */
+.bar:nth-child(1) {
+    height: 5px;
+}
+
+.bar:nth-child(2) {
+    height: 9px;
+}
+
+.bar:nth-child(3) {
+    height: 13px;
+}
+
+.bar:nth-child(4) {
+    height: 18px;
+}
+
+/* Les barres actives héritent de la couleur du niveau */
+.active {
+    background-color: currentColor;
+}
+
+/* Couleurs des difficultés */
+.easy {
+    color: #8bcb9b;
+}
+
+.medium {
+    color: #e9c46a;
+}
+
+.hard {
+    color: #fb923c;
+}
+
+.extreme {
+    color: #fb7185;
+}

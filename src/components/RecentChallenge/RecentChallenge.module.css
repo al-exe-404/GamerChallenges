@@ -97,33 +97,7 @@
     color: var(--color-muted);
 }
 
-.difficulty {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-}
 
-.difficulty svg {
-    width: 16px;
-    height: 16px;
-}
-
-/* Couleurs des difficultés */
-.easy {
-    color: #8bcb9b;
-}
-
-.medium {
-    color: #e9c46a;
-}
-
-.hard {
-    color: #f29b68;
-}
-
-.extreme {
-    color: var(--color-error);
-}
 
 /* Tablette et ordinateur */
 @media (min-width: 700px) {

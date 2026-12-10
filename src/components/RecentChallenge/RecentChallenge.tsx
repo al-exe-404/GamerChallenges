@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Gamepad2, Signal } from "lucide-react";
-import { difficultyLabels, type Difficulty } from "@/lib/difficulty";
+import { Gamepad2 } from "lucide-react";
+import { type Difficulty } from "@/lib/difficulty";
+import DifficultyBadge from "@/components/DifficultyBadge/DifficultyBadge";
 import styles from "./RecentChallenge.module.css";
 
 // Données nécessaires à l'affichage d'un défi récent
@@ -68,12 +69,7 @@ export default function RecentChallenge({
 
                 {/* Difficulté et date de publication */}
                 <div className={styles.metadata}>
-                    <span
-                        className={`${styles.difficulty} ${styles[difficulty]}`}
-                    >
-                        <Signal aria-hidden="true" />
-                        {difficultyLabels[difficulty]}
-                    </span>
+                    <DifficultyBadge difficulty={difficulty} />
 
                     <time dateTime={createdAt.toISOString()}>
                         {formattedDate}
