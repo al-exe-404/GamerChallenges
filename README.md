@@ -315,6 +315,67 @@ Les données PostgreSQL sont conservées dans le volume Docker `db-data`.
 
 ---
 
+## 🌐 Déploiement en ligne
+
+GamerChallenges est déployé sur Render avec une base de données PostgreSQL hébergée sur Neon.
+
+### Hébergement
+
+- **Application :** Render
+- **Base de données :** Neon PostgreSQL
+- **Conteneurisation :** Docker
+- **Framework :** Next.js 16
+
+### URL de l'application
+
+https://gamerchallenges.onrender.com
+
+### Variables d'environnement de production
+
+Les variables suivantes sont configurées dans les paramètres du service Render :
+
+| Variable       | Description                               |
+| -------------- | ----------------------------------------- |
+| `DATABASE_URL` | URL de connexion PostgreSQL Neon          |
+| `JWT_SECRET`   | Secret utilisé pour signer les JWT        |
+| `RAWG_API_KEY` | Clé API permettant de rechercher les jeux |
+| `NODE_ENV`     | Environnement d'exécution                 |
+
+Les valeurs réelles sont confidentielles et ne doivent jamais être ajoutées au dépôt Git.
+
+### Base de données Neon
+
+La base PostgreSQL de production est hébergée séparément de la base locale de développement.
+
+La connexion utilise une chaîne de connexion fournie par Neon. La connexion poolée peut être utilisée pour les connexions de l'application.
+
+### Déploiement
+
+Le service Render est configuré pour :
+
+1. Récupérer le code depuis le dépôt GitHub.
+2. Construire l'image Docker à partir du Dockerfile.
+3. Démarrer l'application Next.js.
+4. Appliquer les migrations Prisma avec `prisma migrate deploy`.
+5. Démarrer le serveur de production.
+
+Les migrations sont versionnées dans le dossier `prisma/migrations`.
+
+Aucun seed de données de test n'est exécuté automatiquement en production.
+
+### Vérifications après déploiement
+
+Après chaque déploiement, vérifier :
+
+- Que le service Render est indiqué comme `Live`.
+- Que les migrations Prisma ont été appliquées.
+- Que la page d'accueil est accessible.
+- Que l'inscription et la connexion fonctionnent.
+- Que la création et la consultation des défis fonctionnent.
+- Que les données sont correctement enregistrées dans Neon.
+
+**Remarque :** l'offre gratuite de Render met les instances en veille après une période d'inactivité. La première requête suivant cette veille peut donc être retardée.
+
 ## 🧰 Commandes utiles
 
 | Commande                    | Description                                         |

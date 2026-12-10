@@ -47,26 +47,30 @@ export default function MentionsLegalesPage() {
             </p>
           ),
         },
+
         {
           title: "Hébergement",
           content: (
             <>
               <p>
-                <strong>Hébergeur :</strong> à compléter après le choix de
-                l’hébergeur de production.
+                <strong>Hébergement de l’application :</strong> Render (Render
+                Services, Inc.), qui assure l’hébergement et la mise à
+                disposition de la plateforme GamerChallenges.
               </p>
               <p>
-                <strong>Adresse et coordonnées de l’hébergeur :</strong> à
-                compléter.
+                <strong>Hébergement de la base de données :</strong> Neon, qui
+                fournit le service de base de données PostgreSQL utilisé pour
+                stocker les données de la plateforme.
               </p>
               <p>
-                La base de données PostgreSQL est utilisée dans l’environnement
-                de développement local via Docker Compose. Cette configuration
-                locale ne désigne pas l’hébergeur de la version de production.
+                L’application et la base de données sont hébergées par deux
+                prestataires techniques distincts. Ces services contribuent au
+                fonctionnement et à la disponibilité de GamerChallenges.
               </p>
             </>
           ),
         },
+
         {
           title: "Propriété intellectuelle et contenus",
           content: (
