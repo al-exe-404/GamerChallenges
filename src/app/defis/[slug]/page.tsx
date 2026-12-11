@@ -1,24 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import DifficultyBadge from "@/components/DifficultyBadge/DifficultyBadge";
 import { notFound } from "next/navigation";
 import { getChallengeBySlug } from "@/services/challenge.service";
 import styles from "./ChallengeDetail.module.css";
-
-// Traduit la difficulté pour l'affichage
-function getDifficultyLabel(difficulty: string) {
-  switch (difficulty) {
-    case "easy":
-      return "Facile";
-    case "medium":
-      return "Moyen";
-    case "hard":
-      return "Difficile";
-    case "extreme":
-      return "Extrême";
-    default:
-      return difficulty;
-  }
-}
 
 // Page de détail d'un défi
 export default async function ChallengeDetailPage({
@@ -70,9 +55,7 @@ export default async function ChallengeDetailPage({
 
           <h1>{challenge.title}</h1>
 
-          <span className={styles.difficulty}>
-            {getDifficultyLabel(challenge.difficulty)}
-          </span>
+          <DifficultyBadge difficulty={challenge.difficulty} />
 
           <p className={styles.author}>
             Proposé par{" "}
