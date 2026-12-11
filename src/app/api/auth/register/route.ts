@@ -1,4 +1,5 @@
 // Inscription : valide les données, crée le compte, connecte directement l'utilisateur
+// (cookie de session : effacé à la fermeture du navigateur, l'utilisateur n'a pas coché "Rester connecté")
 import { NextResponse } from "next/server";
 import { StatusCodes } from "http-status-codes";
 import { Prisma } from "@/generated/prisma/client";
@@ -56,7 +57,8 @@ export async function POST(request: Request) {
     const token = await signToken({ userId: user.id, role: user.role });
 
     const response = NextResponse.json({ user: user }, { status: StatusCodes.CREATED });
-    setAuthCookie(response, token);
+    // false = cookie de session : l'utilisateur pourra cocher "Rester connecté" à sa prochaine connexion
+    setAuthCookie(response, token, false);
     return response;
   } catch (error) {
     // P2002 = contrainte unique violée (cas rare : deux inscriptions identiques au même instant)
