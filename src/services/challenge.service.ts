@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { slugify } from "@/lib/slug";
 import { saveGameFromRawg } from "@/services/game.service";
 import type { Prisma } from "@/generated/prisma/client";
-import type { CreateChallengeInput, ListChallengesFilters } from "@/validation/challenge.schema";
+import type { CreateChallengeInput, ListChallengesFilters } from "@/schemas/challenge.schema";
 
 // Champs renvoyés pour chaque défi de la liste (les infos d'une carte, rien de plus)
 const challengeCardFields = {

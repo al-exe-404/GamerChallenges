@@ -3,7 +3,7 @@
 import { NextResponse } from "next/server";
 import { StatusCodes } from "http-status-codes";
 import { Prisma } from "@/generated/prisma/client";
-import { registerSchema } from "@/validation/auth.schema";
+import { registerSchema } from "@/schemas/auth.schema";
 import { isPseudoTaken, isEmailTaken, createUser } from "@/services/auth.service";
 import { signToken } from "@/lib/jwt";
 import { setAuthCookie } from "@/lib/session";
