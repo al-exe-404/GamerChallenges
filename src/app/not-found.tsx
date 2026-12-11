@@ -10,13 +10,13 @@ export default function NotFound() {
         <h1>Page introuvable</h1>
 
         <p>
-          Oups ! La page que tu recherches n&apos;existe pas ou n&apos;est plus
+          Oups ! La page que tu recherches n’existe pas ou n’est plus
           disponible.
         </p>
 
         <div className={styles.actions}>
           <Link href="/" className={styles.primaryButton}>
-            Retour à l&apos;accueil
+            Retour à l’accueil
           </Link>
 
           <Link href="/defis" className={styles.secondaryButton}>

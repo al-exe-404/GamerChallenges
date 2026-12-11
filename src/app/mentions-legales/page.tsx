@@ -20,30 +20,26 @@ export default function MentionsLegalesPage() {
               <p>
                 <strong>Nom du site :</strong> GamerChallenges.
               </p>
+
               <p>
-                <strong>Éditeur / responsable de publication :</strong> à
-                compléter avant mise en production.
+                GamerChallenges est un projet pédagogique réalisé par Laureen M,
+                Alexandre C et Arnaud B, apprenants en formation Concepteur
+                Développeur d’Applications (CDA), promotion Lisbonne – O’Clock.
               </p>
+
               <p>
-                <strong>Statut et structure juridique :</strong> projet
-                pédagogique réalisé dans le cadre de la formation Concepteur
-                Développeur d’Applications (CDA), promotion Lisbonne — O’Clock.
-                Ce projet ne constitue pas, à lui seul, une société ou une
-                personne morale.
-              </p>
-              <p>
-                <strong>Adresse de contact :</strong> à compléter avec une
-                adresse de contact dédiée.
+                <strong>Adresse de contact :</strong>{" "}
+                contact.gamerchallenges@gmail.com
               </p>
             </>
           ),
         },
+
         {
           title: "Direction de la publication",
           content: (
             <p>
-              Responsable de publication : à désigner et renseigner avant la
-              mise en ligne publique du service.
+              <strong>Directeur de la publication :</strong> Laureen M.
             </p>
           ),
         },
@@ -54,18 +50,44 @@ export default function MentionsLegalesPage() {
             <>
               <p>
                 <strong>Hébergement de l’application :</strong> Render (Render
-                Services, Inc.), qui assure l’hébergement et la mise à
-                disposition de la plateforme GamerChallenges.
+                Services, Inc.).
               </p>
+
               <p>
-                <strong>Hébergement de la base de données :</strong> Neon, qui
-                fournit le service de base de données PostgreSQL utilisé pour
-                stocker les données de la plateforme.
+                <strong>Adresse :</strong> 525 Brannan Street, Suite 300, San
+                Francisco, CA 94107, États-Unis.
               </p>
+
               <p>
-                L’application et la base de données sont hébergées par deux
-                prestataires techniques distincts. Ces services contribuent au
-                fonctionnement et à la disponibilité de GamerChallenges.
+                <strong>Contact :</strong> legal@render.com.
+              </p>
+
+              <p>
+                Render assure l’hébergement et la mise à disposition de la
+                plateforme GamerChallenges.
+              </p>
+
+              <p>
+                <strong>Hébergement de la base de données :</strong> Neon,
+                service fourni par Neon, LLC, société du groupe Databricks, Inc.
+              </p>
+
+              <p>
+                <strong>Société mère :</strong> Databricks, Inc.
+              </p>
+
+              <p>
+                <strong>Adresse :</strong> 160 Spear Street, Suite 1300, San
+                Francisco, CA 94105, États-Unis.
+              </p>
+
+              <p>
+                <strong>Contact :</strong> legal@databricks.com.
+              </p>
+
+              <p>
+                Neon fournit le service de base de données PostgreSQL utilisé
+                par la plateforme GamerChallenges.
               </p>
             </>
           ),
@@ -116,8 +138,8 @@ export default function MentionsLegalesPage() {
           title: "Contact",
           content: (
             <p>
-              Pour toute question concernant le site ou son contenu : adresse de
-              contact à compléter.
+              Pour toute question concernant le site ou son contenu :
+              contact.gamerchallenges@gmail.com
             </p>
           ),
         },

@@ -16,7 +16,7 @@ type LegalPageProps = {
 export default function LegalPage({
   title,
   introduction,
-  updatedAt = "À compléter",
+  updatedAt = "11 décembre 2026",
   sections,
 }: LegalPageProps) {
   return (
@@ -27,15 +27,6 @@ export default function LegalPage({
         <p className={styles.introduction}>{introduction}</p>
         <p className={styles.updated}>Dernière mise à jour : {updatedAt}</p>
       </header>
-
-      <div className={styles.notice} role="note">
-        <strong>Projet pédagogique — informations à compléter</strong>
-        <p>
-          GamerChallenges est réalisé dans le cadre d’une formation. Les champs
-          signalés comme « à compléter » devront être renseignés et ces textes
-          validés avant toute mise en production.
-        </p>
-      </div>
 
       <div className={styles.sections}>
         {sections.map(function (section, index) {
