@@ -1,4 +1,4 @@
-// Schéma Zod : paramètres acceptés dans l'URL de la liste des défis (?difficulty=hard&sort=popular...)
+// Schémas Zod des défis : paramètres de la liste (GET) et formulaire de création (POST)
 import { z } from "zod";
 
 // Les 4 valeurs de l'enum Difficulty de Prisma, réutilisées par les deux schémas
@@ -51,7 +51,6 @@ export const listChallengesSchema = z.object({
     .default(12),
 });
 
-
 // ─────────────────────────────────────────────
 // CRÉATION D'UN DÉFI (POST) : formulaire envoyé en JSON
 // ─────────────────────────────────────────────
@@ -76,14 +75,14 @@ export const createChallengeSchema = z.object({
     .min(10, "Les règles doivent contenir au moins 10 caractères.")
     .max(2000, "Les règles ne doivent pas dépasser 2000 caractères."),
   difficulty: z.enum(DIFFICULTIES, { message: DIFFICULTY_MESSAGE }),
-  // id du jeu dans NOTRE base (renvoyé par la recherche de jeux) : un nombre, pas du texte
-  gameId: z
+  // Identifiant du jeu chez RAWG (renvoyé par la recherche de jeux) : un nombre, pas du texte
+  // Le jeu n'est enregistré dans notre base qu'au moment de la création du défi
+  rawgId: z
     .number({ message: "Choisis un jeu dans la liste." })
     .int("Choisis un jeu dans la liste.")
     .positive("Choisis un jeu dans la liste."),
 });
 
-
-// z.infer : le type des filtres validés, utilisé par le service
+// z.infer : les types des données validées, utilisés par le service
 export type ListChallengesFilters = z.infer<typeof listChallengesSchema>;
 export type CreateChallengeInput = z.infer<typeof createChallengeSchema>;

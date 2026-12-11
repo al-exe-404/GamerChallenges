@@ -2,6 +2,7 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
 import { slugify } from "@/lib/slug";
+import { saveGameFromRawg } from "@/services/game.service";
 import type { Prisma } from "@/generated/prisma/client";
 import type { CreateChallengeInput, ListChallengesFilters } from "@/validation/challenge.schema";
 
@@ -19,7 +20,6 @@ const challengeCardFields = {
   // _count : compte les votes et les participations liés, sans les charger
   _count: { select: { votes: true, participations: true } },
 } as const;
-
 
 // ─────────────────────────────────────────────
 // LISTE DES DÉFIS
@@ -146,14 +146,15 @@ export async function getChallengeBySlug(slug: string) {
     },
   });
 }
+
 // ─────────────────────────────────────────────
 // CRÉATION D'UN DÉFI
 // ─────────────────────────────────────────────
 
 // Calcule un slug libre qui commence par le jeu : "elden-ring-finir-le-jeu-sans-armure"
-// // Le -2, -3... n'est plus qu'un filet de sécurité : deux titres différents peuvent donner
+// Le -2, -3... n'est plus qu'un filet de sécurité : deux titres différents peuvent donner
 // le même slug une fois nettoyés ("Sans dégât" et "Sans degat" sur le même jeu)
-async function generateUniqueSlug(gameSlug: string,title: string) {
+async function generateUniqueSlug(gameSlug: string, title: string) {
   const baseSlug = slugify(`${gameSlug} ${title}`);
 
   // Une seule requête : tous les slugs qui commencent pareil (elden-ring-finir-le-jeu, ...-2...)
@@ -182,23 +183,20 @@ async function generateUniqueSlug(gameSlug: string,title: string) {
 
 // Crée un défi pour l'utilisateur connecté. userId vient TOUJOURS de la session (jamais du formulaire)
 // Renvoie un objet avec un "status", pour que la route sache quoi répondre :
-// - "game-not-found" : le jeu n'existe pas dans notre base
+// - "game-not-found" : RAWG ne connaît pas ce jeu
 // - "duplicate"      : un défi avec le même titre existe déjà sur ce jeu (on renvoie son slug)
 // - "created"        : le défi a été créé (on le renvoie)
 // (as const garde la valeur exacte du statut : TypeScript sait alors quels champs vont avec chaque statut)
 export async function createChallenge(data: CreateChallengeInput, userId: number) {
-  // Le jeu doit déjà exister dans notre base (il y est en registré lors de la recherche RAWG)
-  // On récupère aussi son slug, qui sert à construire celui du défi
-  const game = await prisma.game.findUnique({
-    where: { id: data.gameId },
-    select: { id: true, slug: true },
-  });
+  // Le jeu choisi est retrouvé dans notre base, ou enregistré depuis RAWG s'il n'y est pas encore
+  // (seuls les jeux utilisés par un défi entrent dans notre base)
+  const game = await saveGameFromRawg(data.rawgId);
 
   if (!game) {
     return { status: "game-not-found" as const };
   }
 
-  // Doublon: même titre (sans tenir compte des majucules) sur le même jeu
+  // Doublon : même titre (sans tenir compte des majuscules) sur le même jeu
   const duplicate = await prisma.challenge.findFirst({
     where: {
       gameId: game.id,
@@ -227,4 +225,4 @@ export async function createChallenge(data: CreateChallengeInput, userId: number
   });
 
   return { status: "created" as const, challenge: challenge };
-  }
+}

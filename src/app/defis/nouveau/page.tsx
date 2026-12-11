@@ -19,12 +19,13 @@ const difficulties: Difficulty[] = [
 
 // Informations d'un jeu retourné par notre API
 type Game = {
-    id: number;
+    rawgId: number;
     name: string;
     coverUrl: string | null;
 };
 
-// Format des erreurs de validation retournées par l'API
+// Informations d'un jeu renvoyé par la recherche RAWG
+// (pas encore dans notre base : identifié par son rawgId)
 type FieldError = {
     field: string;
     message: string;
@@ -142,7 +143,7 @@ export default function NouveauDefi() {
         setSearchError("");
         setHasSearched(false);
         setIsSearching(false);
-        clearFieldError("gameId");
+        clearFieldError("rawgId");
         setExistingSlug(null);
     }
 
@@ -154,7 +155,7 @@ export default function NouveauDefi() {
         setSearchError("");
         setHasSearched(false);
         setIsSearching(false);
-        clearFieldError("gameId");
+        clearFieldError("rawgId");
         setExistingSlug(null);
     }
 
@@ -176,7 +177,7 @@ export default function NouveauDefi() {
         // Vérifie qu'un jeu a réellement été sélectionné
         if (!selectedGame) {
             setFieldErrors({
-                gameId: "Choisis un jeu dans la liste.",
+                rawgId: "Choisis un jeu dans la liste.",
             });
             return;
         }
@@ -194,7 +195,7 @@ export default function NouveauDefi() {
                     description: description.trim(),
                     rules: rules.trim(),
                     difficulty,
-                    gameId: selectedGame.id,
+                    rawgId: selectedGame.rawgId,
                 }),
             });
 
@@ -348,9 +349,9 @@ export default function NouveauDefi() {
                                 }
                                 maxLength={100}
                                 autoComplete="off"
-                                aria-invalid={Boolean(fieldErrors.gameId)}
+                                aria-invalid={Boolean(fieldErrors.rawgId)}
                                 aria-describedby={
-                                    fieldErrors.gameId
+                                    fieldErrors.rawgId
                                         ? "game-help game-error"
                                         : "game-help"
                                 }
@@ -372,7 +373,7 @@ export default function NouveauDefi() {
                                 aria-label="Suggestions de jeux"
                             >
                                 {games.map((game) => (
-                                    <li key={game.id}>
+                                    <li key={game.rawgId}>
                                         <button
                                             type="button"
                                             className={styles.suggestion}
@@ -430,9 +431,9 @@ export default function NouveauDefi() {
                             pendant la saisie.
                         </p>
 
-                        {fieldErrors.gameId && (
+                        {fieldErrors.rawgId && (
                             <p id="game-error" className={styles.fieldError}>
-                                {fieldErrors.gameId}
+                                {fieldErrors.rawgId}
                             </p>
                         )}
                     </div>
