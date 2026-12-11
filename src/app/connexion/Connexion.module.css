@@ -135,6 +135,41 @@
     outline-offset: -3px;
 }
 
+/* Case "Rester connecté" : case à gauche, texte à droite (même style que l'inscription) */
+.checkboxGroup {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Apparence de la case à cocher */
+.checkboxGroup input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 2px 0 0;
+
+    accent-color: var(--color-accent);
+    cursor: pointer;
+}
+
+/* Permet de cocher la case en cliquant sur son libellé */
+.checkboxGroup label {
+    cursor: pointer;
+}
+
+/* Phrase d'aide sous le libellé */
+.fieldRules {
+    margin: 0;
+
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
 /* Supprime l'espace inutile en l'absence d'erreur */
 .errorContainer:empty {
     margin-bottom: calc(-1 * var(--space-4));

@@ -35,6 +35,8 @@ export default function ConnexionPage() {
         const data = {
             email: String(formData.get("email") ?? ""),
             password: String(formData.get("password") ?? ""),
+            // has() renvoie true si la case est cochée (une case décochée n'est pas envoyée par le formulaire)
+            rememberMe: formData.has("rememberMe"),
         };
 
         // Désactive le bouton pendant l'envoi
@@ -60,6 +62,12 @@ export default function ConnexionPage() {
                 } else if (response.status === 400) {
                     setGeneralError(
                         "Les informations saisies ne sont pas valides."
+                    );
+                } else if (response.status === 429) {
+                    // Trop de tentatives : l'API indique combien de minutes attendre
+                    const result = await response.json();
+                    setGeneralError(
+                        result.error ?? "Trop de tentatives de connexion. Réessaie plus tard."
                     );
                 } else {
                     setGeneralError(
@@ -169,6 +177,29 @@ export default function ConnexionPage() {
                                 ? <EyeOff aria-hidden="true" />
                                 : <Eye aria-hidden="true" />}
                         </button>
+                    </div>
+                </div>
+
+                {/* Rester connecté : sinon, la session s'arrête à la fermeture du navigateur */}
+                <div className={styles.checkboxGroup}>
+                    <input
+                        type="checkbox"
+                        id="rememberMe"
+                        name="rememberMe"
+                        aria-describedby="remember-me-help"
+                    />
+
+                    <div>
+                        <label htmlFor="rememberMe">
+                            Rester connecté
+                        </label>
+
+                        <p
+                            id="remember-me-help"
+                            className={styles.fieldRules}
+                        >
+                            À éviter sur un ordinateur partagé.
+                        </p>
                     </div>
                 </div>
 
