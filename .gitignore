@@ -52,4 +52,6 @@ next-env.d.ts
 .claude/
 .windsurf/
 skills-lock.json
+
+# Fichiers générés automatiquement pour les assistants IA (non versionnés)
 AGENTS.md
