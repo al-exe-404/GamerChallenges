@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { StatusCodes } from "http-status-codes";
 import { getSessionFromRequest } from "@/lib/session";
-import { searchAndSaveGames } from "@/services/game.service";
+import { searchGames } from "@/services/game.service";
 import { z } from "zod";
 
 // Validation du terme recherché
@@ -32,8 +32,9 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Recherche RAWG et enregistrement des jeux en base
-    const games = await searchAndSaveGames(result.data);
+    // Recherche sur RAWG, sans rien enregistrer en base
+    // (le jeu choisi n'est enregistré qu'à la création du défi)
+    const games = await searchGames(result.data);
 
     return NextResponse.json({ games: games }, { status: StatusCodes.OK });
   } catch (error) {
