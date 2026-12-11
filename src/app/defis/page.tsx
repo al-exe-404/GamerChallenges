@@ -134,7 +134,7 @@ export default async function DefisPage({
                 ) : result.challenges.length > 0 ? (
                     <div className={styles.challengesGrid}>
 
-                        {result.challenges.map(function (challenge) {
+                        {result.challenges.map(function (challenge, index) {
                             return (
                                 <ChallengeCard
                                     key={challenge.id}
@@ -143,6 +143,8 @@ export default async function DefisPage({
                                     difficulty={challenge.difficulty}
                                     game={challenge.game}
                                     votes={challenge._count.votes}
+                                    // index 0, 1, 2 : la première rangée de cartes, visible sans scroller
+                                    isAboveTheFold={index < 3}
                                 />
                             );
                         })}

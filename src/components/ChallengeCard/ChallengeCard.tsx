@@ -15,6 +15,9 @@ type ChallengeCardProps = {
         coverUrl: string | null;
     };
     votes: number;
+    // true si la carte est visible dès l'arrivée sur la page, sans scroller ("au-dessus de la ligne de flottaison")
+    // Facultatif (?) : vaut false si la page ne le précise pas
+    isAboveTheFold?: boolean;
 };
 
 export default function ChallengeCard({
@@ -23,6 +26,7 @@ export default function ChallengeCard({
     difficulty,
     game,
     votes,
+    isAboveTheFold = false,
 }: ChallengeCardProps) {
     return (
         <article className={styles.card}>
@@ -41,6 +45,9 @@ export default function ChallengeCard({
                             alt=""
                             fill
                             sizes="(max-width: 699px) 100vw, (max-width: 1023px) 50vw, 400px"
+                            // eager : image chargée tout de suite (carte visible dès l'arrivée)
+                            // lazy : image chargée seulement quand elle approche de l'écran (cartes plus bas)
+                            loading={isAboveTheFold ? "eager" : "lazy"}
                             className={styles.coverImage}
                         />
                     ) : (
@@ -65,10 +72,10 @@ export default function ChallengeCard({
                         {/* Niveau de difficulté */}
                         <DifficultyBadge difficulty={difficulty} />
 
-                        {/* Nombre de votes */}
+                        {/* Nombre de votes ("1 vote", "2 votes") */}
                         <span
                             className={styles.votes}
-                            aria-label={`${votes} votes`}
+                            aria-label={`${votes} ${votes > 1 ? "votes" : "vote"}`}
                         >
                             <Heart aria-hidden="true" />
                             {votes}
