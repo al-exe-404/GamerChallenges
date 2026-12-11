@@ -136,8 +136,8 @@ export default function CguPage() {
                 et les membres devront être informés des changements importants.
               </p>
               <p>
-                Pour toute question ou demande : adresse de contact à compléter
-                dans les mentions légales.
+                Pour toute question ou demande :
+                contact.gamerchallenges@gmail.com
               </p>
             </>
           ),
