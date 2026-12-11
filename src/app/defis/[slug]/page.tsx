@@ -70,12 +70,16 @@ export default async function ChallengeDetailPage({
       <section className={styles.stats} aria-label="Statistiques du défi">
         <div className={styles.stat}>
           <strong>{challenge._count.votes}</strong>
-          <span>Votes</span>
+          <span>{challenge._count.votes > 1 ? "Votes" : "Vote"}</span>
         </div>
 
         <div className={styles.stat}>
           <strong>{challenge._count.participations}</strong>
-          <span>Participations</span>
+          <span>
+            {challenge._count.participations > 1
+              ? "Participations"
+              : "Participation"}
+          </span>
         </div>
       </section>
 
