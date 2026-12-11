@@ -2,7 +2,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { StatusCodes } from "http-status-codes";
 import { Prisma } from "@/generated/prisma/client";
-import { createChallengeSchema, listChallengesSchema } from "@/validation/challenge.schema";
+import { createChallengeSchema, listChallengesSchema } from "@/schemas/challenge.schema";
 import { createChallenge, listChallenges } from "@/services/challenge.service";
 import { getPublicUserById } from "@/services/auth.service";
 import { getSessionFromRequest } from "@/lib/session";

@@ -5,7 +5,7 @@
 //    et les échecs du compte sont effacés
 import { NextResponse } from "next/server";
 import { StatusCodes } from "http-status-codes";
-import { loginSchema } from "@/validation/auth.schema";
+import { loginSchema } from "@/schemas/auth.schema";
 import { checkCredentials } from "@/services/auth.service";
 import { signToken } from "@/lib/jwt";
 import { setAuthCookie } from "@/lib/session";

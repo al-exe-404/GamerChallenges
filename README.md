@@ -435,7 +435,7 @@ projet-gamer-challenges/
 │   ├── generated/           # Client Prisma généré
 │   ├── lib/                 # Utilitaires et configuration
 │   ├── services/            # Logique métier et accès aux données
-│   ├── validation/          # Schémas de validation
+│   ├── schemas/          # Schémas de validation
 │   └── proxy.ts             # Protection et redirection des routes
 │
 ├── .dockerignore            # Fichiers exclus du contexte Docker
@@ -490,12 +490,18 @@ git commit -m "docs: update README"
 - L'auteur d'une Pull Request ne fusionne pas lui-même sa PR.
 - Les fonctionnalités sont développées sur des branches dédiées.
 
+### Nommage
+
+- **Langue des noms :** les dossiers de pages dans `src/app` sont en **français**, car leur nom devient l'URL visible par les visiteurs (`/defis`, `/connexion`, `/mentions-legales`). Tout le reste du code, front comme back (composants, fichiers CSS, routes d'API, services, base de données), est en **anglais**.
+- **Dossiers et suffixes :** un dossier porte le nom du suffixe de ses fichiers, au pluriel : `services/` contient des `*.service.ts`, `schemas/` contient des `*.schema.ts`.
+- **Composants :** un dossier par composant dans `src/components`, en PascalCase, avec son fichier CSS du même nom (`ChallengeCard/ChallengeCard.tsx` et `ChallengeCard.module.css`).
+
 ### Conventions de code
 
 - Utiliser `function` plutôt que les fonctions fléchées pour les déclarations de fonctions.
 - Rédiger les commentaires en français.
 - Centraliser les accès Prisma dans `src/services/`.
-- Valider les données entrantes avec Zod.
+- Valider les données entrantes avec Zod (schémas dans src/schemas/).
 - Ne jamais exposer les clés API ou les secrets côté client.
 
 ---

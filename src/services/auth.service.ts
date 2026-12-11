@@ -2,7 +2,7 @@
 import "server-only";
 import * as argon2 from "argon2";
 import { prisma } from "@/lib/prisma";
-import type { RegisterInput } from "@/validation/auth.schema";
+import type { RegisterInput } from "@/schemas/auth.schema";
 
 // Champs qu'on accepte de renvoyer au front : jamais le passwordHash
 const publicUserFields = {
