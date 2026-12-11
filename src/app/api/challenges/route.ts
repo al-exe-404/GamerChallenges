@@ -5,7 +5,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { createChallengeSchema, listChallengesSchema } from "@/schemas/challenge.schema";
 import { createChallenge, listChallenges } from "@/services/challenge.service";
 import { getPublicUserById } from "@/services/auth.service";
-import { getSessionFromRequest } from "@/lib/session";
+import { clearAuthCookie, getSessionFromRequest } from "@/lib/session";
 
 const SERVER_ERROR_MESSAGE = "Une erreur est survenue, réessaie plus tard.";
 const NOT_CONNECTED_MESSAGE = "Tu dois être connecté pour proposer un défi.";
@@ -60,7 +60,11 @@ export async function POST(request: NextRequest) {
     const user = await getPublicUserById(session.userId);
 
     if (!user) {
-      return NextResponse.json({ error: NOT_CONNECTED_MESSAGE }, { status: StatusCodes.UNAUTHORIZED });
+      // Jeton valide mais compte disparu : on supprime le cookie, sinon le proxy croirait
+      // l'utilisateur toujours connecté et le renverrait à l'accueil au lieu de /connexion
+      const response = NextResponse.json({ error: NOT_CONNECTED_MESSAGE }, { status: StatusCodes.UNAUTHORIZED });
+      clearAuthCookie(response);
+      return response;
     }
 
     // 3. Les données du formulaire sont-elles valides ?
