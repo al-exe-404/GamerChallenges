@@ -163,7 +163,7 @@ export default async function HomePage() {
                 ) : popularChallenges.value.challenges.length > 0 ? (
                     <div className={styles.challengesGrid}>
 
-                        {popularChallenges.value.challenges.map(function (challenge) {
+                        {popularChallenges.value.challenges.map(function (challenge, index) {
                             return (
                                 <ChallengeCard
                                     key={challenge.id}
@@ -172,6 +172,8 @@ export default async function HomePage() {
                                     difficulty={challenge.difficulty}
                                     game={challenge.game}
                                     votes={challenge._count.votes}
+                                    // index 0, 1, 2 : la première rangée de cartes, visible sans scroller
+                                    isAboveTheFold={index < 3}
                                 />
                             );
                         })}
