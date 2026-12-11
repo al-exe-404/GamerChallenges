@@ -1,7 +1,8 @@
 // POST /api/auth/login : connexion d'un membre
 // 1. Trop d'échecs récents (IP ou compte) → 429, sans même vérifier le mot de passe
 // 2. Données invalides ou mauvais identifiants → 401 (un seul message, et l'échec est compté)
-// 3. Connexion réussie → 200 + cookie de session, et les échecs du compte sont effacés
+// 3. Connexion réussie → 200 + cookie de session (gardé ou non selon "Rester connecté"),
+//    et les échecs du compte sont effacés
 import { NextResponse } from "next/server";
 import { StatusCodes } from "http-status-codes";
 import { loginSchema } from "@/validation/auth.schema";
@@ -28,7 +29,7 @@ type LoginKeys = {
 // Petites fonctions utilisées par la route
 // ─────────────────────────────────────────────
 
-// Lit et valide le JSON envoyé : renvoie { email, password }, ou null si les données sont invalides
+// Lit et valide le JSON envoyé : renvoie { email, password, rememberMe }, ou null si les données sont invalides
 async function readLoginData(request: Request) {
   const body = await request.json().catch(function () {
     return null;
@@ -123,7 +124,8 @@ export async function POST(request: Request) {
     const token = await signToken({ userId: user.id, role: user.role });
 
     const response = NextResponse.json({ user: user }, { status: StatusCodes.OK });
-    setAuthCookie(response, token);
+    // Case "Rester connecté" cochée → cookie gardé ; sinon → effacé à la fermeture du navigateur
+    setAuthCookie(response, token, loginData.rememberMe);
     return response;
   } catch (error) {
     console.error(error);

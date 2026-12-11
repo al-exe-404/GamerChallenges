@@ -137,3 +137,30 @@ POST {{url}}/auth/login
 Content-Type: application/json
 
 { "email": "laureen@gamerchallenges.test", "password": "Motdepasse123!" }
+
+
+### ─────────── RESTER CONNECTÉ (serveur fraîchement redémarré) ───────────
+
+### ✅ Case cochée : Set-Cookie contient "Max-Age=86400" (cookie gardé 1 jour)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "alex@gamerchallenges.test", "password": "Motdepasse123!", "rememberMe": true }
+
+### ✅ Case décochée : Set-Cookie SANS Max-Age (cookie de session)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "alex@gamerchallenges.test", "password": "Motdepasse123!", "rememberMe": false }
+
+### ✅ Case absente (ancien formulaire) : comme décochée, Set-Cookie SANS Max-Age
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "alex@gamerchallenges.test", "password": "Motdepasse123!" }
+
+### ❌ rememberMe qui n'est pas un booléen : refusé comme des données invalides (401)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "alex@gamerchallenges.test", "password": "Motdepasse123!", "rememberMe": "oui" }
