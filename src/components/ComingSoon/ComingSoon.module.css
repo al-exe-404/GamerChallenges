@@ -1,0 +1,82 @@
+/* Centre le message au milieu de la page (même mise en page que la page 404) */
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65vh;
+    padding: var(--space-5);
+}
+
+.content {
+    max-width: 550px;
+    text-align: center;
+}
+
+/* Illustration de la Game Boy en chantier */
+/* Illustration de la console en chantier (fond transparent) */
+.illustration {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Petite étiquette au-dessus du titre */
+.label {
+    margin: var(--space-3) 0 0;
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.content h1 {
+    margin: var(--space-3) 0 var(--space-4);
+    font-size: 2rem;
+}
+
+.description {
+    margin-bottom: var(--space-5);
+    color: var(--color-muted);
+    line-height: 1.7;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.primaryButton,
+.secondaryButton {
+    display: inline-block;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.primaryButton {
+    background: var(--color-accent);
+    color: var(--color-bg);
+}
+
+.secondaryButton {
+    border: 1px solid var(--color-border);
+    color: var(--color-heading);
+}
+
+.primaryButton:hover,
+.secondaryButton:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+    .content h1 {
+        font-size: 1.6rem;
+    }
+}
