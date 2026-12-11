@@ -56,15 +56,6 @@
     overflow-wrap: anywhere;
 }
 
-.difficulty {
-    display: inline-block;
-    padding: var(--space-1) var(--space-3);
-    background: var(--color-primary);
-    border-radius: 20px;
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-
 .author,
 .date {
     margin: var(--space-3) 0 0;
