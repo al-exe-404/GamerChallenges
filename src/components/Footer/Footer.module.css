@@ -1,0 +1,54 @@
+/* Structure principale du Footer */
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* Organisation des liens du pied de page */
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+/* Apparence des liens */
+.footer a {
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+/* Survol des liens */
+.footer a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* Suppression des marges par défaut des paragraphes */
+.footer p {
+    margin: 0;
+}
+
+/* Adaptation aux grands écrans */
+@media (min-width: 700px) {
+    .footer {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* Mise en valeur du nom de l'application */
+.brand {
+    color: var(--color-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+    cursor: url("/gamepad-cursor.svg") 14 14, auto;
+}

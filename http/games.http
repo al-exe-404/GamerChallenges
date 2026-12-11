@@ -1,0 +1,24 @@
+
+@url = http://localhost:3000/api
+
+### ❌ Recherche sans être connecté (401)
+GET {{url}}/games/search?q=elden
+
+### ❌ Recherche avec un terme trop court (400)
+GET {{url}}/games/search?q=a
+
+### ❌ Recherche sans paramètre (400)
+GET {{url}}/games/search
+
+### ❌ Recherche avec un terme trop long (400)
+GET {{url}}/games/search?q=abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz
+
+### ✅ Recherche de jeux (200)
+# Connecte-toi d'abord via /auth/login dans auth.http
+GET {{url}}/games/search?q=elden
+
+### ✅ Autre recherche (200)
+GET {{url}}/games/search?q=minecraft
+
+### ✅ Recherche avec accents ou espaces (200 si RAWG trouve des résultats)
+GET {{url}}/games/search?q=the%20witcher

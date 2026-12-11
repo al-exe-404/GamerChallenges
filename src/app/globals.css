@@ -1,28 +1,98 @@
-/* Styles globaux provisoires : Laulau les remplacera par les variables de la charte (issue #5) */
-
-/* On inclut bordures et marges intérieures dans la largeur des éléments (plus simple à prévoir) */
+/* =========================================
+   1. Variables de la charte graphique
+   ========================================= */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    /* Couleurs de fond */
+    --color-bg: #0B1913;
+    --color-surface: #1D2D30;
+
+    /* Couleurs des textes */
+    --color-heading: #F1E3C5;
+    --color-text: #F4F5F0;
+    --color-muted: #B5C2BA;
+
+    /* Couleurs des actions */
+    --color-primary: #24794B;
+    --color-primary-hover: #206B43;
+    --color-accent: #E9A64E;
+    --color-accent-hover: #F0B767;
+
+    /* Bordures */
+    --color-border: #34483E;
+    --color-control-border: #82988C;
+
+    /* Erreurs */
+    --color-error: #F29A9A;
+
+    /* Espacements */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;    
+    
+    /* Arrondis */
+    --radius: 8px;
+    --radius-card: 12px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* =========================================
+   2. Reset CSS
+   ========================================= */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-inter, system-ui), sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
+/* =========================================
+   4. Styles des titres
+   ========================================= */
+
+h1, h2, h3 {
+    font-family: var(--font-space-grotesk, system-ui), sans-serif;
+    color: var(--color-heading);
+}
+
+/* =========================================
+   5. Accessibilité clavier
+   ========================================= */
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Espacement du contenu principal */
+main {
+    padding: var(--space-5);
+    flex: 1;
+}
+
+/* Curseur personnalisé sur les éléments cliquables */
+a,
+button:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+label:has(input[type="checkbox"]:not(:disabled)) {
+    cursor: url("/sword-cursor.svg") 3 3, pointer;
+}
+
+
+
+
+

@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# Autoriser le modèle de variables d'environnement
+!.env.example
+
 # vercel
 .vercel
 
@@ -43,3 +46,12 @@ next-env.d.ts
 # prisma : client généré automatiquement par "npx prisma generate",
 # chacun le régénère sur son PC, donc on ne le versionne pas
 /src/generated/prisma
+
+# fichiers d'instructions pour assistants IA, créés automatiquement par certains outils
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Fichiers générés automatiquement pour les assistants IA (non versionnés)
+AGENTS.md

@@ -1,10 +1,10 @@
 generator client {
-  provider = "prisma-client"            // le générateur de Prisma 7
-  output   = "../src/generated/prisma"   // code généré, ignoré par Git
+  provider = "prisma-client" // le générateur de Prisma 7
+  output   = "../src/generated/prisma" // code généré, ignoré par Git
 }
 
 datasource db {
-  provider = "postgresql"               // l'URL est dans prisma.config.ts
+  provider = "postgresql" // l'URL est dans prisma.config.ts
 }
 
 enum Role {
@@ -23,12 +23,12 @@ model User {
   id              Int      @id @default(autoincrement())
   pseudo          String   @unique @db.VarChar(30)
   email           String   @unique @db.VarChar(255)
-  passwordHash    String   @map("password_hash")          // hash argon2, jamais le mot de passe en clair
+  passwordHash    String   @map("password_hash") // hash argon2, jamais le mot de passe en clair
   avatarUrl       String?  @map("avatar_url")
   role            Role     @default(member)
-  termsAcceptedAt DateTime @map("terms_accepted_at")       // date d'acceptation des CGU
-  createdAt       DateTime @default(now()) @map("created_at")
-  updatedAt       DateTime @updatedAt @map("updated_at")
+  termsAcceptedAt DateTime @map("terms_accepted_at") @db.Timestamptz(3) // date d'acceptation des CGU
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   challenges         Challenge[]
   participations     Participation[]
@@ -40,11 +40,11 @@ model User {
 
 model Game {
   id        Int      @id @default(autoincrement())
-  rawgId    Int      @unique @map("rawg_id")              // identifiant du jeu chez RAWG
+  rawgId    Int      @unique @map("rawg_id") // identifiant du jeu chez RAWG
   name      String
-  slug      String   @unique                              // slug fourni par RAWG (ex. "elden-ring")
-  coverUrl  String?  @map("cover_url")                    // image de couverture (background_image chez RAWG)
-  createdAt DateTime @default(now()) @map("created_at")
+  slug      String   @unique // slug fourni par RAWG (ex. "elden-ring")
+  coverUrl  String?  @map("cover_url") // image de couverture (background_image chez RAWG)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   challenges Challenge[]
 
@@ -53,15 +53,15 @@ model Game {
 
 model Challenge {
   id          Int        @id @default(autoincrement())
-  slug        String     @unique                          // URL : /defis/finir-le-jeu-sans-armure
+  slug        String     @unique // URL : /defis/finir-le-jeu-sans-armure
   title       String     @db.VarChar(120)
   description String
   rules       String
   difficulty  Difficulty
-  userId      Int?       @map("user_id")                  // null si le compte de l'auteur est supprimé
+  userId      Int?       @map("user_id") // null si le compte de l'auteur est supprimé
   gameId      Int        @map("game_id")
-  createdAt   DateTime   @default(now()) @map("created_at")
-  updatedAt   DateTime   @updatedAt @map("updated_at")
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   user           User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
   game           Game            @relation(fields: [gameId], references: [id])
@@ -77,32 +77,32 @@ model Participation {
   comment     String?  @db.VarChar(500)
   userId      Int      @map("user_id")
   challengeId Int      @map("challenge_id")
-  createdAt   DateTime @default(now()) @map("created_at")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   user      User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   challenge Challenge           @relation(fields: [challengeId], references: [id], onDelete: Cascade)
   votes     ParticipationVote[]
 
-  @@unique([userId, challengeId])                         // une seule participation par membre et par défi
+  @@unique([userId, challengeId]) // une seule participation par membre et par défi
   @@map("participations")
 }
 
 model ChallengeVote {
   userId      Int      @map("user_id")
   challengeId Int      @map("challenge_id")
-  createdAt   DateTime @default(now()) @map("created_at")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   challenge Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
 
-  @@id([userId, challengeId])                             // clé primaire composite : pas de double vote
+  @@id([userId, challengeId]) // clé primaire composite : pas de double vote
   @@map("challenge_votes")
 }
 
 model ParticipationVote {
   userId          Int      @map("user_id")
   participationId Int      @map("participation_id")
-  createdAt       DateTime @default(now()) @map("created_at")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   participation Participation @relation(fields: [participationId], references: [id], onDelete: Cascade)

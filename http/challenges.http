@@ -1,0 +1,166 @@
+@url = http://localhost:3000/api
+
+### ─────────── LISTE DES DÉFIS (GET) ───────────
+
+### ✅ Tous les défis (les plus récents d'abord, 12 par page)
+GET {{url}}/challenges
+
+### ✅ Les plus populaires (les plus votés d'abord)
+GET {{url}}/challenges?sort=popular
+
+### ✅ Filtre par difficulté
+GET {{url}}/challenges?difficulty=extreme
+
+### ✅ Filtre par jeu
+GET {{url}}/challenges?game=elden-ring
+
+### ✅ Recherche dans le titre, sans tenir compte des majuscules
+GET {{url}}/challenges?search=SANS
+
+### ✅ Filtres combinés
+GET {{url}}/challenges?difficulty=medium&sort=popular
+
+### ✅ Pagination : 3 défis par page, page 2
+GET {{url}}/challenges?limit=3&page=2
+
+### ✅ Aucun résultat (200 avec une liste vide, pas une erreur)
+GET {{url}}/challenges?game=jeu-qui-n-existe-pas
+
+### ❌ Difficulté inconnue (400)
+GET {{url}}/challenges?difficulty=impossible
+
+### ❌ Limite trop grande (400)
+GET {{url}}/challenges?limit=1000
+
+### ❌ Page qui n'est pas un nombre (400)
+GET {{url}}/challenges?page=abc
+
+### ─────────── CRÉATION D'UN DÉFI (POST) ───────────
+### rawgId = identifiant du jeu chez RAWG (Celeste = 22121, Hollow Knight = 9767, ceux du seed)
+
+### 🔧 On part déconnecté (supprime le cookie d'un test précédent)
+POST {{url}}/auth/logout
+
+### ❌ Proposer un défi sans être connecté (401)
+POST {{url}}/challenges
+Content-Type: application/json
+
+{
+  "title": "Défi sans être connecté",
+  "description": "Cette requête doit être refusée car personne n'est connecté.",
+  "rules": "Aucune règle, la requête doit échouer.",
+  "difficulty": "easy",
+  "rawgId": 22121
+}
+
+### 🔧 Connexion avec un compte de test (pose le cookie)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "laureen@gamerchallenges.test", "password": "Motdepasse123!" }
+
+### ✅ Proposer un défi sur un jeu déjà en base (201, slug "celeste-chapitre-1-en-moins-de-3-minutes")
+POST {{url}}/challenges
+Content-Type: application/json
+
+{
+  "title": "Chapitre 1 en moins de 3 minutes",
+  "description": "Terminer le premier chapitre de Celeste en moins de trois minutes, chrono visible.",
+  "rules": "Chronomètre du jeu affiché du début à la fin du chapitre.",
+  "difficulty": "medium",
+  "rawgId": 22121
+}
+
+### ❌ Même titre sur le même jeu : doublon refusé (409, avec existingSlug)
+POST {{url}}/challenges
+Content-Type: application/json
+
+{
+  "title": "chapitre 1 EN MOINS de 3 minutes",
+  "description": "Même titre (avec d'autres majuscules) sur le même jeu : c'est un doublon.",
+  "rules": "Chronomètre du jeu affiché du début à la fin du chapitre.",
+  "difficulty": "hard",
+  "rawgId": 22121
+}
+
+### ✅ Même titre sur un AUTRE jeu : autorisé, slug "hollow-knight-chapitre-1-en-moins-de-3-minutes" (201)
+POST {{url}}/challenges
+Content-Type: application/json
+
+{
+  "title": "Chapitre 1 en moins de 3 minutes",
+  "description": "Le même titre que sur Celeste, mais sur un autre jeu : ce n'est pas un doublon.",
+  "rules": "Chronomètre du jeu affiché du début à la fin du chapitre.",
+  "difficulty": "hard",
+  "rawgId": 9767
+}
+
+### ✅ Jeu PAS ENCORE en base : enregistré depuis RAWG à la création (201, slug "hades-ii-...")
+### (Hades II, rawgId 891238 : vérifier ensuite qu'il apparaît dans la table games avec Prisma Studio)
+POST {{url}}/challenges
+Content-Type: application/json
+
+{
+  "title": "Premier boss sans être touché",
+  "description": "Vaincre le premier boss de Hades II sans prendre le moindre coup.",
+  "rules": "Aucun dégât subi pendant le combat contre le premier boss.",
+  "difficulty": "hard",
+  "rawgId": 891238
+}
+
+### ✅ Accents, majuscules et ponctuation → slug "celeste-l-epreuve-ultime-sans-degat" (201)
+POST {{url}}/challenges
+Content-Type: application/json
+
+{
+  "title": "  L'Épreuve ULTIME : sans dégât !  ",
+  "description": "Vérifie que le slug est nettoyé : ni accent, ni majuscule, ni ponctuation.",
+  "rules": "Aucun dégât subi pendant tout le niveau.",
+  "difficulty": "extreme",
+  "rawgId": 22121
+}
+
+### 🛡️ Se faire passer pour un autre auteur : userId ignoré (201, auteur = Laulau)
+POST {{url}}/challenges
+Content-Type: application/json
+
+{
+  "title": "Défi signé par quelqu'un d'autre",
+  "description": "Le userId envoyé doit être ignoré : l'auteur reste le compte connecté.",
+  "rules": "Vérifier dans la réponse que user.pseudo vaut Laulau.",
+  "difficulty": "easy",
+  "rawgId": 22121,
+  "userId": 1
+}
+
+### ❌ Données invalides (400, 5 erreurs : title, description, rules, difficulty, rawgId)
+POST {{url}}/challenges
+Content-Type: application/json
+
+{
+  "title": "Abc",
+  "description": "Trop court",
+  "rules": "Court",
+  "difficulty": "impossible"
+}
+
+### ❌ Jeu inconnu de RAWG (400, champ rawgId)
+POST {{url}}/challenges
+Content-Type: application/json
+
+{
+  "title": "Défi sur un jeu inconnu",
+  "description": "Le rawgId ne correspond à aucun jeu chez RAWG.",
+  "rules": "La requête doit être refusée.",
+  "difficulty": "easy",
+  "rawgId": 999999999
+}
+
+### ✅ Les nouveaux défis apparaissent en tête de liste (les plus récents d'abord)
+GET {{url}}/challenges?limit=5
+
+### ─────────── RECHERCHE DE JEUX (ne doit plus rien enregistrer) ───────────
+
+### ✅ Recherche "hades" : liste avec des rawgId, sans "id" (200)
+### Vérifier ensuite dans Prisma Studio que Hades (2016) n'a PAS été ajouté à la table games
+GET {{url}}/games/search?q=hades
