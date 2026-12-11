@@ -46,6 +46,8 @@ export const registerSchema = z
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email()),
   password: z.string().min(1).max(128),
+  // Case "Rester connecté" : si le formulaire ne l'envoie pas, on choisit l'option la plus prudente (false)
+  rememberMe: z.boolean().default(false),
 });
 
 // z.infer : TypeScript déduit le type des données à partir du schéma (pas besoin de l'écrire deux fois)

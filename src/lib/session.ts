@@ -14,11 +14,19 @@ const cookieOptions = {
 };
 
 // Pose le cookie sur la réponse (à la connexion ou à l'inscription)
-export function setAuthCookie(response: NextResponse, token: string) {
-  response.cookies.set(AUTH_COOKIE_NAME, token, {
-    ...cookieOptions,
-    maxAge: TOKEN_MAX_AGE_SECONDS, // le cookie disparaît en même temps que le jeton expire (en secondes)
-  });
+// rememberMe = true  → cookie gardé sur le disque pendant la durée du jeton (même navigateur fermé)
+// rememberMe = false → "cookie de session" : sans maxAge, le navigateur l'efface à sa fermeture
+// (dans les deux cas, le jeton lui-même expire au bout d'un jour : jwtVerify le refusera ensuite)
+export function setAuthCookie(response: NextResponse, token: string, rememberMe: boolean) {
+  if (rememberMe) {
+    response.cookies.set(AUTH_COOKIE_NAME, token, {
+      ...cookieOptions,
+      maxAge: TOKEN_MAX_AGE_SECONDS, // le cookie disparaît en même temps que le jeton expire (en secondes)
+    });
+    return;
+  }
+
+  response.cookies.set(AUTH_COOKIE_NAME, token, cookieOptions);
 }
 
 // Supprime le cookie (à la déconnexion)
