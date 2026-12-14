@@ -82,6 +82,7 @@ export default async function HomePage() {
                         width={1536}
                         height={1024}
                         className={styles.heroImage}
+                        sizes="(max-width: 699px) min(calc(100vw - 98px), 450px), min(calc(50vw - 85px), 450px)"
                         preload
                     />
                 </div>
